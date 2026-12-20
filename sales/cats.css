@@ -1,0 +1,56 @@
+/* cats v1: the shop cats (from the hand-drawn picture), sparkles and gentle motion. Decoration only. */
+.mc-svg{display:block;overflow:visible}
+.mc-svg image{image-rendering:auto}
+/* blink: eyelids show for a moment now and then */
+.mc-lid{opacity:0;animation:mcBlink 6s infinite}
+.mc-lid.d2{animation-duration:7.3s;animation-delay:2.1s}
+@keyframes mcBlink{0%,91%{opacity:0}92%,95%{opacity:1}96%,100%{opacity:0}}
+/* sleepy cat breathes */
+.mc-breathe{transform-box:fill-box;transform-origin:50% 100%;animation:mcBreathe 4.2s ease-in-out infinite}
+@keyframes mcBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.04)}}
+/* little z's float up from the sleepy cat */
+.mc-z{font:800 30px var(--round,system-ui);fill:#9b84d9;opacity:0;animation:mcZ 4.8s ease-out infinite}
+.mc-z.z2{animation-delay:1.6s;font-size:24px}.mc-z.z3{animation-delay:3.2s;font-size:20px}
+@keyframes mcZ{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}70%{opacity:.5}100%{opacity:0;transform:translate(26px,-60px)}}
+/* sparkle stars twinkle */
+.mc-star{transform-box:fill-box;transform-origin:center;animation:mcTw 3.4s ease-in-out infinite}
+@keyframes mcTw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+
+/* Front page welcome: cream cat and sleepy cat on either side of the logo, sparkles behind */
+.welcome.mc-on{position:relative;overflow:hidden}
+.welcome.mc-on>:not(.mc-stars):not(.mc-wl){position:relative;z-index:1}
+.welcome .mc-lrow{position:relative;width:max-content;margin:0 auto}
+.welcome .mc-wl{position:absolute;z-index:2;pointer-events:none}
+.welcome .mc-cream{right:calc(100% + 12px);bottom:4px;width:62px}
+.welcome .mc-nap1{left:calc(100% + 8px);bottom:2px;width:92px}
+@media (max-width:370px){.welcome .mc-cream{width:48px}.welcome .mc-nap1{width:66px}}
+@media (max-width:330px){.welcome .mc-wl{display:none}}
+.mc-stars{position:absolute;inset:0;z-index:0!important;pointer-events:none}
+.mc-stars svg{position:absolute;width:12px;height:12px}
+
+/* Sleepy cat in empty lists */
+.mc-nap{display:block;width:96px;margin:0 auto 8px;pointer-events:none}
+.mc-nap.sm{width:72px;margin:6px 0 4px}
+
+/* Black-and-white cat peeking over the top of a card */
+.mc-peekwrap{position:relative;padding-top:42px!important}
+.mc-peek{position:absolute;right:22px;top:4px;width:76px;z-index:0;pointer-events:none;animation:mcPeek 1.2s ease-out both}
+.mc-peekwrap>.vision{position:relative;z-index:1}
+.mc-peekbars>.sbar{position:relative;z-index:1}
+@keyframes mcPeek{from{transform:translateY(18px)}to{transform:translateY(0)}}
+#sections.mc-peekwrap{padding-top:0!important}
+#sections .mc-peekbars{position:relative;padding-top:40px}
+#sections .mc-peekbars .mc-peek{top:4px}
+body:not(.mmm-member) #sections .mc-peek,body.mmm-member:not([data-pg=shop]) #sections .mc-peek{display:none}
+body:not(.mmm-member) #sections .mc-peekbars,body.mmm-member:not([data-pg=shop]) #sections .mc-peekbars{padding-top:0}
+
+/* Faint twinkling stars over the page background (the page's soft colours move to <html> so the stars sit under everything) */
+html.mc-sky-on{background:radial-gradient(900px 420px at 110% -10%,rgba(249,226,236,.9),transparent 60%),radial-gradient(700px 380px at -20% 10%,rgba(211,198,239,.55),transparent 60%),radial-gradient(600px 400px at 50% 110%,rgba(163,238,207,.25),transparent 60%),var(--bg,#fbf8ff);background-attachment:fixed}
+html.mc-sky-on body{background:transparent!important}
+.mc-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.mc-sky svg{position:absolute;width:10px;height:10px;opacity:.5}
+
+@media (prefers-reduced-motion:reduce){
+.mc-lid,.mc-breathe,.mc-z,.mc-star,.mc-peek{animation:none!important}
+.mc-z{opacity:0}.mc-star{opacity:.7}
+}

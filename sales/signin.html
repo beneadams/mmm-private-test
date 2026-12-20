@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head><script>/* private test copy: passcode gate */(function(){try{if(localStorage.getItem("mmm-private-ok")!=="77189b778ea5447ef39e6262d56afd79dc0a1f81cbe1573a3540b9256d1c951c"){document.documentElement.style.display="none";location.replace("/mmm-private-test/");}}catch(e){location.replace("/mmm-private-test/")}})();</script><meta name="robots" content="noindex,nofollow"><script src="/mmm-private-test/sales/mock-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sign in to MMM Sales</title>
+<meta name="theme-color" content="#efe9fb">
+<link rel="icon" href="/mmm-private-test/sales/favicon-v4-64.png?v=4" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/mmm-private-test/sales/app-icon-v4-180.png?v=4">
+<link rel="stylesheet" href="/mmm-private-test/sales/theme.css?v=3">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;color:var(--ink,#2f2a3d);background:linear-gradient(180deg,#f6f1fd 0%,#fdf6fa 100%);min-height:100vh}
+.wrap{max-width:460px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
+.logo{display:block;width:96px;height:96px;margin:4px auto 10px;border-radius:50%}
+h1{font:800 25px/1.15 var(--round,inherit);margin:0 0 8px;color:#3b2f63;text-align:center}
+.lead{text-align:center;color:var(--muted,#6b6483);margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line,#e7def4);border-radius:20px;box-shadow:0 6px 22px rgba(119,89,196,.10);padding:18px 16px;margin:14px 0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f1ecf8;font-size:15px}
+.row:last-of-type{border-bottom:0}
+.row span{color:var(--muted,#6b6483)}
+.row b{text-align:right;overflow-wrap:anywhere}
+.go{display:block;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:999px;background:linear-gradient(120deg,#8a63d2,#c0559c);color:#fff;font:800 17px var(--round,inherit);box-shadow:0 8px 20px rgba(138,99,210,.28);cursor:pointer;text-decoration:none;text-align:center;line-height:54px}
+.go[disabled]{opacity:.6}
+.ghost{display:block;text-align:center;margin-top:12px;color:var(--lav-ink,#4f3a9a);font-weight:700}
+.fine{font-size:13.5px;color:var(--muted,#6b6483);margin:12px 2px 0}
+.msg{border-radius:12px;padding:11px 12px;margin:12px 0 0;font-size:15px}
+.msg.bad{background:#fdecef;color:#8a1f3a}
+.msg.ok{background:#eaf7ee;color:#1f6b3a}
+.big{font-size:44px;text-align:center;margin:0}
+h2{font:800 21px var(--round,inherit);margin:4px 0 8px;color:#3b2f63;text-align:center}
+.steps{list-style:none;padding:0;margin:12px 0 0}
+.steps li{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(120deg,#8a63d2,#c0559c);color:#fff;font:800 13px/26px var(--round,inherit);text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<img class="logo" src="/mmm-private-test/sales/brand/logo.png?v=3" alt="Magic Mouse Memories logo" width="96" height="96">
+
+<section id="v-load"><h1>Sign in to MMM Sales</h1><p class="lead">Checking your link&hellip;</p></section>
+
+<section id="v-ask" hidden>
+<h1>Sign in to MMM Sales</h1>
+<p class="lead">Tap the button to finish signing in.</p>
+<div class="card">
+<div class="row"><span>Account</span><b id="a-email"></b></div>
+<div class="row"><span>Asked from</span><b id="a-from"></b></div>
+<div class="row"><span>When</span><b id="a-when"></b></div>
+<button class="go" type="button" id="go">Sign me in</button>
+<div id="msg" aria-live="polite"></div>
+<p class="fine">Signing in moves your account to this phone and signs out any other phone.</p>
+<p class="fine">Didn't ask to sign in? Just close this page. Nothing happens unless you tap the button.</p>
+</div>
+</section>
+
+<section id="v-app" hidden>
+<p class="big" aria-hidden="true">&#10003;</p>
+<h2>You're signed in</h2>
+<div class="card">
+<p style="margin:0">Go back to the <b>MMM Sales</b> app on your Home Screen. It signs you in by itself in a few seconds.</p>
+<ol class="steps">
+<li><span class="n">1</span><span>Go to your Home Screen.</span></li>
+<li><span class="n">2</span><span>Tap the <b>MMM Sales</b> icon.</span></li>
+</ol>
+<p class="fine">You can close this Safari page.</p>
+</div>
+</section>
+
+<section id="v-here" hidden>
+<p class="big" aria-hidden="true">&#10003;</p>
+<h2>You're signed in</h2>
+<p class="lead" id="here-t">Taking you to your account&hellip;</p>
+<a class="go" id="here-go" href="/mmm-private-test/sales/wallet.html">Continue</a>
+</section>
+
+<section id="v-bad" hidden>
+<h1 id="bad-h">This link doesn't work</h1>
+<div class="card">
+<p style="margin:0" id="bad-t">Sign-in links work once, for 15 minutes. Ask for a new one.</p>
+<a class="go" href="/mmm-private-test/sales/wallet.html#signin">Get a new sign-in link</a>
+<p class="fine">If you have the MMM Sales app on your Home Screen, ask for the new link from inside the app.</p>
+</div>
+</section>
+</main>
+<script src="/mmm-private-test/sales/signin-page.js?v=1"></script>
+</body>
+</html>

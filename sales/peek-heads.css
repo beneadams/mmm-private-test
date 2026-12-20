@@ -1,0 +1,21 @@
+/* peek-heads v3 (PREVIEW) */
+.ph-peek{position:absolute;z-index:5;overflow:hidden;pointer-events:none}
+.ph-peek.ph-fixed{position:fixed;z-index:6}
+.ph-head{position:absolute;left:0;top:0;width:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;pointer-events:auto;transform-origin:50% 100%;transform:translateY(100%);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ph-head img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 1px 2px rgba(80,50,90,.18))}
+.ph-head:focus-visible{outline:3px solid #b18be8;outline-offset:-3px;border-radius:12px}
+.ph-pop{position:fixed;z-index:9;transform:translate(-50%,-100%);display:flex;align-items:center;gap:4px;background:#fff;border:2px solid #f0c6da;border-radius:14px;padding:3px 9px;font:700 14px/1.2 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#b0558a;pointer-events:none;animation:ph-pop 1.6s ease-out forwards;box-shadow:0 2px 8px rgba(120,80,140,.15)}
+@keyframes ph-pop{0%{opacity:0;transform:translate(-50%,-80%) scale(.8)}15%{opacity:1;transform:translate(-50%,-100%) scale(1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%)}}
+/* tap 2: ears-back warning look; tap 3: hiss */
+.ph-head.ph-warn img{filter:drop-shadow(0 0 3px rgba(240,170,60,.75)) saturate(.85)}
+.ph-head.ph-hiss img{filter:drop-shadow(0 0 4px rgba(225,60,50,.9)) sepia(.25) saturate(1.4) hue-rotate(-12deg)}
+.ph-pop.ph-pop-warn{border-color:#f2cf8c;color:#a8701c}
+.ph-pop.ph-pop-hiss{border-color:#ef9a92;color:#c8352c;background:#fff4f3;font-size:15px}
+@media (prefers-reduced-motion: reduce){.ph-peek{display:none}}
+
+/* cat-taps v1: the small +1 / -1 a counted tap shows (the count itself is never shown) */
+.ph-score{position:fixed;z-index:2147482700;transform:translate(-50%,0);pointer-events:none;font:800 22px/1 system-ui,-apple-system,sans-serif;color:#2f9a62;
+  text-shadow:0 2px 0 #fff,0 0 6px #fff;animation:ph-score 1.4s ease-out forwards}
+.ph-score-minus{color:#d2455f}
+@keyframes ph-score{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}30%{transform:translate(-50%,-4px) scale(1)}100%{opacity:0;transform:translate(-50%,-46px)}}
+@media (prefers-reduced-motion: reduce){.ph-score{animation:none;opacity:1}}

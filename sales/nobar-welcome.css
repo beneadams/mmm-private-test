@@ -1,0 +1,12 @@
+/* nobar-welcome v1 (PREVIEW): the first page people see before they sign up has no top bar at all.
+   One big Join now button, and a small "Already have an account? Sign in" line under it.
+   Members (body.mmm-member) are not touched: their top bar, Start shopping and Menu stay as they are. */
+html body.mmm-guest header[data-tbs]{display:none!important}
+html body.mmm-guest main#shop{padding-top:calc(16px + env(safe-area-inset-top))}
+html body.mmm-guest #w-menu{display:none!important}
+html body.mmm-guest .welcome .cta{flex-direction:column;align-items:stretch;max-width:420px;margin:18px auto 0}
+html body.mmm-guest .welcome #w-join{flex:none;width:100%;min-height:58px;font-size:19px;border-radius:16px;
+  box-shadow:0 10px 24px rgba(119,89,196,.30)}
+.welcome .nb-signin{display:none;margin:14px auto 0;font-size:15px;color:#4f4470;text-align:center}
+html body.mmm-guest .welcome .nb-signin{display:block}
+.welcome .nb-signin a{color:#6a46c9;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en"><head><script>/* private test copy: passcode gate */(function(){try{if(localStorage.getItem("mmm-private-ok")!=="77189b778ea5447ef39e6262d56afd79dc0a1f81cbe1573a3540b9256d1c951c"){document.documentElement.style.display="none";location.replace("/mmm-private-test/");}}catch(e){location.replace("/mmm-private-test/")}})();</script><meta name="robots" content="noindex,nofollow"><script src="/mmm-private-test/sales/mock-api.js"></script>
+<script>/* newcomer-view v2 + member-view v1: Seller admin's "Newcomer view" button opens ?newcomer=1 and "Member view" opens ?memberview=1. Either way the tab uses a blank, separate storage, so your real sign-in, wallet and points are never used or shown. Member view is a preview: it draws the members' pages with a stand-in member, and it sends nothing (no posts, votes, orders or payments). */(function(){try{var S=sessionStorage,F='mmm-newcomer',K='mmm-newcomer-store',M='mmm-memberview',KM='mmm-memberview-store',TOK='mmm-wallet-token',PT='member-preview',q=/[?&]newcomer=(1|0)\b/.exec(location.search),qm=/[?&]memberview=(1|0)\b/.exec(location.search);function off(){S.removeItem(F);S.removeItem(K);S.removeItem(M);S.removeItem(KM)}if(q&&q[1]==='0'||qm&&qm[1]==='0'){off();return}if(q){off();S.setItem(F,'1')}if(qm){off();S.setItem(M,'1')}var mem=S.getItem(M)==='1';if(!mem&&S.getItem(F)!=='1')return;var KEY=mem?KM:K,d={};try{d=JSON.parse(S.getItem(KEY)||'{}')||{}}catch(e){d={}}if(mem)d[TOK]=PT;function sv(){try{S.setItem(KEY,JSON.stringify(d))}catch(e){}}var m={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){k=String(k);if(mem&&k===TOK)return;d[k]=String(v);sv()},removeItem:function(k){k=String(k);if(mem&&k===TOK)return;delete d[k];sv()},clear:function(){d={};if(mem)d[TOK]=PT;sv()},key:function(i){var a=Object.keys(d);return i<a.length?a[i]:null}};Object.defineProperty(m,'length',{get:function(){return Object.keys(d).length}});Object.defineProperty(window,'localStorage',{value:m,configurable:true});if(mem){window.MMMMemberView=true;document.documentElement.classList.add('mmm-member-view');try{Object.defineProperty(navigator,'standalone',{value:true,configurable:true})}catch(e){}var of=window.fetch.bind(window);window.fetch=function(input,init){var u;try{u=new URL(typeof input==='string'?input:(input&&input.url)||'',location.href)}catch(e){return of(input,init)}if(u.origin!==location.origin||u.pathname.indexOf('/api/')!==0)return of(input,init);function J(o,st){return new Response(JSON.stringify(o),{status:st||200,headers:{'Content-Type':'application/json'}})}var meth=String((init&&init.method)||(typeof input!=='string'&&input&&input.method)||'GET').toUpperCase();if(meth!=='GET'&&meth!=='HEAD')return Promise.resolve(J({error:'This is the member view preview, so nothing was sent.',code:'PREVIEW'},403));var h=new Headers((init&&init.headers)||(typeof input!=='string'&&input&&input.headers)||{});h.delete('Authorization');return of(u.href,{method:'GET',headers:h,credentials:'same-origin',cache:'no-store'}).then(function(r){if(u.pathname==='/api/community'&&r.ok)return r.json().then(function(j){j=j||{};j.me={signedIn:true,name:'Sample member',username:'member'};return J(j)});return r})};document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){return}if(u.origin===location.origin&&/\/(wallet|admin|sell)\.html$/.test(u.pathname)&&!(a.closest('#mmm-nv'))){ev.preventDefault();ev.stopPropagation();var t=document.getElementById('mmm-mvnote');if(!t){t=document.createElement('div');t.id='mmm-mvnote';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom));z-index:2147483000;max-width:88vw;padding:9px 14px;border-radius:12px;background:#2f2a3d;color:#fff;font:500 13.5px/1.3 system-ui,-apple-system,sans-serif;text-align:center';document.body.appendChild(t)}t.textContent='The wallet isn\u2019t part of the member view preview, so it stays closed here.';clearTimeout(t._h);t._h=setTimeout(function(){t.remove()},3500)}},true)}else{window.MMMNewcomerView=true;document.documentElement.classList.add('mmm-newcomer-view')}function pill(){if(document.getElementById('mmm-nv'))return;var p=document.createElement('div');p.id='mmm-nv';p.setAttribute('role','status');p.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:'+(mem?'#2f7d5b':'#4f3a9a')+';color:#fff;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(40,20,90,.3);white-space:nowrap';p.innerHTML='<span>'+(mem?'Member view (preview)':'Newcomer view')+'</span><a href="admin.html?newcomer=0" style="color:'+(mem?'#2f7d5b':'#4f3a9a')+';background:#fff;border-radius:999px;padding:5px 11px;text-decoration:none">Exit</a>';p.querySelector('a').addEventListener('click',function(){try{off()}catch(e){}});document.body.appendChild(p)}if(document.body)pill();else document.addEventListener('DOMContentLoaded',pill)}catch(e){}})();</script><!-- newcomer-view v2 // member-view v1 -->
+<meta charset="utf-8">
+<meta name="color-scheme" content="light"><style id="mmm-sky-first">html{background:#fde3ef}</style><!-- splash-sky v2 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Magic Mouse Memories</title>
+<meta name="description" content="Magic Mouse Memories: unique 3D prints, mostly theme park inspired, that bring the magic home. Preorders, shop items and closet finds.">
+<meta name="theme-color" content="#e6dbf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MMM Sales">
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="icon" href="favicon-v4-64.png?v=4" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-v4-180.png?v=4">
+<style>
+:root{--bg:#14112b;--bg2:#1d1940;--card:#231f4a;--card2:#2c2759;--ink:#f4f1ff;--muted:#a9a3cf;--line:#3b3570;--brand:#d63384;--brand2:#7b5cff;--ok:#2fbf71;--warn:#ffb020;--bad:#ff5d6c;--r:18px;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans)}
+body{min-height:100vh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,#2b206e,rgba(43,32,110,.92));backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.logo{width:52px;height:52px;border-radius:50%;flex:none;background:url(logo-round-192.png) center/cover}
+header .ttl{min-width:0;flex:1}header h1{font-size:17px;margin:0;line-height:1.15}header small{display:block;color:var(--muted);font-size:12.5px}
+.hbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;text-decoration:none;font:700 14px var(--sans)}
+.bell{flex:none;position:relative;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:19px;cursor:pointer}
+.dot{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--warn);color:#1a1300;font:700 11.5px/19px var(--sans);text-align:center}
+main{max-width:680px;margin:0 auto;padding:16px}
+section{margin-bottom:26px}
+h2{font-size:23px;margin:4px 2px 4px}.sub{color:var(--muted);margin:0 2px 14px;font-size:14.5px}
+.welcome{border-radius:28px;padding:26px 20px 22px;margin-bottom:16px;background:linear-gradient(135deg,#d9cdf3,#f6dcea 60%,#d6f5e7);box-shadow:0 10px 26px rgba(119,89,196,.18);color:#3b2f63;text-align:center}
+.welcome h2{font-size:28px;line-height:1.15;margin:14px 0 8px;color:#3b2f63}
+.welcome p{margin:0 auto;color:#4f4470;font-size:16px;max-width:30em}
+.welcome .w-lead{font:800 18px var(--round);color:#7759c4;margin-bottom:8px}
+.welcome img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px #b9a6ea,0 12px 30px rgba(119,89,196,.28);display:block;margin:0 auto}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:48px;border:0;border-radius:14px;padding:12px 18px;font:700 16px var(--sans);color:#fff;background:linear-gradient(135deg,var(--brand2),var(--brand));cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;border:1px solid #d8cbf2;color:#4f3a9a;box-shadow:none}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.cta .btn{flex:1 1 150px}
+.notify,.a2hs{display:flex;gap:12px;align-items:center;border-radius:var(--r);padding:14px;margin-bottom:12px}
+.notify p,.a2hs p{margin:0;font-size:14px;flex:1}.notify b,.a2hs b{display:block;font-size:15.5px}
+.a2hs .go{flex:none;display:inline-block;padding:10px 14px;border-radius:12px;font:700 14px var(--sans);text-decoration:none;border:0;cursor:pointer;min-height:44px}
+.a2hs .no{flex:none;border:0;background:none;font-size:20px;width:36px;height:44px;cursor:pointer}
+.latest{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
+.mini{flex:0 0 172px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.mini .im{aspect-ratio:1;background:var(--card2) center/cover;display:grid;place-items:center;font-size:34px}
+.mini div{padding:9px 11px 11px}.mini b{display:block;font-size:14.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.mini small{color:var(--muted);font-size:12.5px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 6px}
+.cats button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 14px;font:700 14px var(--sans);cursor:pointer;min-height:42px}
+.cats button span{font-weight:600;opacity:.75;margin-left:4px}
+.cats button[aria-pressed=true]{background:var(--lav,#d3c6ef);color:#3b2f63;border-color:#b9a6ea}
+.search{display:block;width:100%;margin:0 0 8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px var(--sans);min-height:46px;outline:none}
+.catnote{font-size:13.5px;color:var(--muted);margin:2px 2px 12px}
+.feed .post{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;position:relative}
+.post h4{margin:8px 0 4px;font-size:18px}.post p{margin:0}.post .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.post .price{font-weight:800;font-size:18px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -4px 4px;padding:0 4px}.pics img{flex:none;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;scroll-snap-align:start}.pics img+img{width:86%}
+.pvid{display:block;width:100%;max-height:420px;border-radius:14px;background:#000;margin:8px 0 4px}
+.post .desc{white-space:pre-line}.post .opts{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.buyline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.buyline small{color:var(--muted);font-size:13px;text-align:right}.post time{color:var(--muted);font-size:12.5px}
+.howbuy{margin-top:10px;font-size:13.5px;color:var(--muted)}.howbuy a{font-weight:700}
+.post.new::after{content:"NEW";position:absolute;top:14px;right:14px;font:800 11px var(--sans);letter-spacing:.08em;padding:3px 7px;border-radius:6px}
+.post.new .meta time{margin-right:46px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 58px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--sans);background:var(--mint,#a3eecf);color:var(--mint-ink,#1e6a4f)}
+.steps b{display:block;font-size:16px;margin-bottom:2px}.steps p{margin:0;font-size:14.5px;color:var(--muted)}
+.steps .act{margin-top:10px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:6px;background:#fff6e6;color:#7a4d0c;border:1px solid #f3d39a;margin-left:4px;vertical-align:1px}
+.wallet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.wallet .bal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}.wallet .bal div{background:var(--card2);border-radius:14px;padding:10px 12px}
+.wallet .bal b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.wallet .bal small{color:var(--muted);font-size:13px}
+.wallet p{margin:0;font-size:14.5px;color:var(--muted)}
+footer{max-width:680px;margin:0 auto;padding:6px 16px 20px;text-align:center;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}footer p{margin:6px 0}
+.foot-follow{margin:4px 0 10px}.foot-follow .cm-follow{justify-content:center}.foot-follow .cm-sec{margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;padding:12px 18px;border-radius:999px;font-weight:600;z-index:9;max-width:90vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+</style>
+<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="votes.css?v=2">
+<link rel="stylesheet" href="community.css?v=9">
+<link rel="stylesheet" href="pages.css?v=1">
+<style>
+/* Home page touches on top of the shared pastel theme */
+.mini,.steps li,.wallet,.empty{box-shadow:var(--shadow)}
+.cats button{background:#fff}
+.search{background:#fff;border-color:#ddd2ef}
+.hbtn{background:rgba(255,255,255,.7);color:#4f3a9a;border:1px solid rgba(155,132,217,.4)}
+.wallet .bal div{background:var(--lav-soft)}
+.post.new::after{background:var(--mint);color:var(--mint-ink)}
+/* Special News button */
+.newsbtn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;width:100%;margin:0 0 18px;padding:16px 16px;border:0;border-radius:22px;cursor:pointer;text-align:left;font:inherit;color:#fff;
+ background:linear-gradient(120deg,#7759c4,#a8559a 55%,#e48bb4);background-size:200% 100%;animation:nbshift 8s ease-in-out infinite;box-shadow:0 10px 26px rgba(168,85,154,.35)}
+.newsbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:nbshine 4.5s ease-in-out infinite}
+.newsbtn .nb-ic{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.newsbtn .nb-tx{flex:1;min-width:0}.newsbtn b{display:block;font:800 19px var(--round);letter-spacing:.01em}.newsbtn small{display:block;font-size:13.5px;opacity:.92}
+.newsbtn .nb-go{flex:none;font-size:30px;line-height:1;opacity:.9}
+.newsbtn:active{transform:scale(.985)}
+@keyframes nbshift{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes nbshine{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.newsbtn,.newsbtn::after{animation:none}}
+/* Section bars */
+.bars{display:grid;gap:10px}
+.sbar{display:flex;align-items:center;gap:14px;width:100%;padding:16px 14px;border-radius:20px;border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+.sbar .b-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:#fff}
+.sbar .b-tx{flex:1;min-width:0}.sbar b{display:block;font:800 18px var(--round)}.sbar b em{font-style:normal;font-weight:700;font-size:13px;opacity:.7;margin-left:4px}
+.sbar small{display:block;font-size:14px;color:#5a5373;line-height:1.35;margin-top:2px}
+.sbar .b-go{flex:none;font-size:28px;color:#8e7fc0}
+.b-pre{background:linear-gradient(120deg,#efe9fb,#e2d8f7)}.b-shop{background:linear-gradient(120deg,#fdf1f6,#f9e2ec)}.b-closet{background:linear-gradient(120deg,#e6f9f0,#d3f3e4)}
+.sbar:active{transform:scale(.99)}
+/* Vision and get started */
+.vision{border-radius:24px;padding:22px 18px;background:linear-gradient(160deg,#ffffff,#f3edfb);border:1px solid var(--line);box-shadow:var(--shadow)}
+.v-kick{margin:0 0 4px;font:800 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.vision h2{margin:0 0 8px;font-size:25px}.vision>p{margin:0 0 12px;color:#4a4360;font-size:15.5px}
+.v-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.v-list li{padding:10px 12px 10px 38px;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:14.5px;color:#4a4360}
+.v-list li::before{content:"\2665";position:absolute;left:13px;top:10px;color:var(--brand)}
+.v-list b{color:var(--ink)}
+.vision .v-foot{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.v-cta{display:flex;gap:10px;flex-wrap:wrap}.v-cta .btn{flex:1 1 150px}
+.soon{display:inline-block;font-family:var(--sans);font-weight:800;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--mint);color:var(--mint-ink);letter-spacing:.04em;font-size:11px;vertical-align:1px}
+.start{border-radius:24px;padding:20px 18px;background:linear-gradient(135deg,#e6f9f0,#efe9fb);border:1px solid #cfe9dd;box-shadow:var(--shadow)}
+.start h2{margin:0 0 6px}.start p{margin:0 0 10px;color:#4a4360;font-size:15px}
+.start .s-note{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#5a5373}
+.start .btn{width:100%}
+/* title-style v1: item titles in one calm plum that matches the pastel logo */
+.post h4{margin:10px 0 4px;font:700 18px/1.25 var(--round);letter-spacing:-.005em;color:#5b3f8f;text-wrap:balance}
+.mini b{font-family:var(--round);font-weight:700;color:#5b3f8f;letter-spacing:-.005em}
+</style>
+<link rel="stylesheet" href="cats.css?v=1"><!-- cats v1 -->
+<!-- mmm-brand:start -->
+<!-- logo-load v1 + splash-sky v1: loading screen on a soft coloured sky with twinkling stars (was: plain still loading screen (round logo with stars, Aegon, Chloe and Loki asleep); no animation, no caption -->
+<link rel="preload" as="image" href="brand/loading-logo.webp?v=1">
+<link rel="apple-touch-startup-image" href="brand/launch-1320x2868.png?v=7" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1206x2622.png?v=7" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1290x2796.png?v=7" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1179x2556.png?v=7" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1284x2778.png?v=7" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1170x2532.png?v=7" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1080x2340.png?v=7" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1242x2688.png?v=7" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1125x2436.png?v=7" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-828x1792.png?v=7" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-1242x2208.png?v=7" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="brand/launch-750x1334.png?v=7" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<style id="mmm-splash-css">
+#mmm-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#fbf7fd;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;animation:mmmLoadGone 0s linear 7s forwards}
+#mmm-splash img{display:block;width:min(86vw,58vh,460px);height:auto;aspect-ratio:1}
+#mmm-splash.out{opacity:0;visibility:hidden}
+@keyframes mmmLoadGone{to{visibility:hidden;opacity:0}}
+</style>
+<style id="mmm-brand-font">/* noloading v1: loading-screen styles removed; shop title font and logo kept */
+@font-face{font-family:"MMM Title";font-weight:600;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+.logo{background-image:url(brand/logo.png?v=3)!important}
+</style>
+<link rel="stylesheet" href="brand/splash-sky.css?v=2"><!-- splash-sky v2 -->
+<script src="brand/splash.js?v=13"></script><!-- logo-load v1 + splash-sky v1 -->
+<!-- mmm-brand:end -->
+<link rel="stylesheet" href="cats-alive.css?v=6"><!-- cats-alive v1 --><link rel="stylesheet" href="cat-show.css?v=4"><!-- cat-show v1 --><link rel="stylesheet" href="cats-nobox.css?v=2"><!-- welcome-live v1 --><link rel="stylesheet" href="nobar-welcome.css?v=1"><!-- nobar-welcome v1 -->
+<script src="member-gate.js?v=5"></script><script src="link-signin.js?v=2"></script><!-- magic-link v1 --><script src="profile-fix.js?v=1"></script><!-- profile-review v1 -->
+<link rel="preload" as="image" href="catsnew/aegon-sit.webp?v=1"><link rel="preload" as="image" href="catsnew/loki-lie.webp?v=1"><link rel="preload" as="image" href="catsnew/kloie-sit.webp?v=1">
+</head>
+<body><div id="mmm-splash" data-sky="pink" aria-hidden="true"><div class="mmm-sky"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mmm-halo"></div><img src="brand/loading-logo.webp?v=1" alt="" width="460" height="460"><div class="mmm-load"><b></b><b></b><b></b><b></b><b></b></div></div><!-- logo-load v1 -->
+
+<script>/* member-pages v1: know who is signed in before anything shows, so members never see sign-up buttons flash */(function(){var b=document.body,t=null;try{t=localStorage.getItem("mmm-wallet-token")}catch(e){}b.classList.add(t?"mmm-member":"mmm-guest");b.classList.add("mmm-hub-on");var h=location.hash;b.setAttribute("data-pg",t&&h==="#favorites"?"favs":t&&/^#(shop|sections|new|loved)$/.test(h)?"shop":t&&(/^#(items|browse)$/.test(h)||/^#item-/.test(h))?"items":"home")})();</script>
+<header data-tbs="1"><div class="ttl"><h1 id="tb-title">Home</h1></div><!-- topbar v1: no logo or brand name; the title says where you are -->
+<a class="hbtn" id="hdr-wallet" href="wallet.html#join">Sign up</a>
+<span hidden aria-hidden="true"><span id="bell"></span><span id="bell-dot"></span></span></header>
+<main id="shop">
+
+<!-- WELCOME -->
+<div class="welcome">
+<div class="mc-stage" id="mc-stage"></div><!-- cats-alive v1: the cats replace the logo here -->
+<h2>Welcome to Magic Mouse Memories</h2>
+<p class="w-lead">Unique 3D prints that bring the magic home to families.</p>
+<p class="w-guest">Join free to see our preorders, ready-to-buy items and closet finds. Nothing to pay until you buy something.</p>
+<p class="w-member">Inspired by theme parks, reimagined to make you smile. New preorders, items ready to buy and closet finds, all in one place.</p>
+<div class="cta"><a class="btn w-guest" href="wallet.html" id="w-join">Join free</a><a class="btn w-member" href="#shop" id="w-shop">Start shopping</a><button type="button" class="btn ghost" id="w-menu" aria-haspopup="dialog" aria-controls="cm-panel">Menu</button></div>
+</div>
+
+<!-- NEWS: the special button -->
+<button type="button" class="newsbtn" id="news-btn" data-cat="news"><span class="nb-ic" aria-hidden="true">&#128227;</span><span class="nb-tx"><b>News &amp; updates</b><small id="news-sub">Announcements, drops and what's coming next</small></span><span class="nb-go" aria-hidden="true">&rsaquo;</span></button>
+
+<!-- SECTIONS: separate bars -->
+<section id="sections">
+<h2>Shop by section</h2><p class="sub">Three ways to find something you love.</p>
+<div class="bars">
+<button type="button" class="sbar b-pre" data-cat="preorder"><span class="b-ic" aria-hidden="true">&#128197;</span><span class="b-tx"><b>Preorders <em id="b-preorder"></em></b><small>Reserve new pieces before they're made. Each one shows when preorders close.</small></span><span class="b-go" aria-hidden="true">&rsaquo;</span></button>
+<button type="button" class="sbar b-shop" data-cat="regular"><span class="b-ic" aria-hidden="true">&#10024;</span><span class="b-tx"><b>Ready to buy <em id="b-regular"></em></b><small>Finished items, made and waiting for a new home.</small></span><span class="b-go" aria-hidden="true">&rsaquo;</span></button>
+<button type="button" class="sbar b-closet" data-cat="clearance"><span class="b-ic" aria-hidden="true">&#128230;</span><span class="b-tx"><b>Closet finds <em id="b-clearance"></em></b><small>Older stock, prototypes and display pieces, sold as-is at clearance prices.</small></span><span class="b-go" aria-hidden="true">&rsaquo;</span></button>
+</div>
+</section>
+
+<div class="a2hs" id="a2hs" hidden><p><b>Add to Home Screen</b>Opens full screen like an app, and lets your iPhone show new-item alerts.</p><a class="go" id="a2hs-go" href="install.html">Show me how</a><button class="no" id="a2hs-no" type="button" aria-label="Hide this">&times;</button></div>
+<div class="notify" id="notify-card"><p><b>Get notified</b>Alerts for each new preorder, shop item or closet piece are set up on your phone when you create your account.</p><button class="btn sm" id="notify-btn" type="button">Set up</button></div>
+
+<!-- WHAT'S NEW -->
+<section id="new">
+<h2>What's new</h2><p class="sub">The latest posts, newest first.</p>
+<div class="latest" id="latest"><div class="empty" style="flex:1">Loading…</div></div>
+</section>
+
+<!-- BROWSE -->
+<section id="browse">
+<h2>Browse</h2><p class="sub">Pick a category, or search by name.</p>
+<div class="cats" id="cats" role="group" aria-label="Categories">
+<button type="button" data-cat="all" aria-pressed="true">All<span id="n-all"></span></button>
+<button type="button" data-cat="preorder" aria-pressed="false">Preorders<span id="n-preorder"></span></button>
+<button type="button" data-cat="regular" aria-pressed="false">Shop<span id="n-regular"></span></button>
+<button type="button" data-cat="clearance" aria-pressed="false">Closet<span id="n-clearance"></span></button>
+<button type="button" data-cat="news" aria-pressed="false">News<span id="n-news"></span></button>
+</div>
+<input class="search" id="q" type="search" placeholder="Search items" aria-label="Search items" autocomplete="off">
+<p class="catnote" id="catnote"></p>
+<div class="feed" id="feed"><div class="empty">Loading…</div></div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+<div class="vision">
+<p class="v-kick">Our vision <span class="soon">Coming soon</span></p>
+<h2>A digital marketplace for makers</h2>
+<p><b>Be part of a growing small business.</b> We started by sharing the 3D prints we make. Where we're headed is bigger: a friendly online community where crafters and small businesses can show their work, take preorders and sell to people who love handmade things. Our whole Magic Mouse Memories storefront will live here, alongside other makers as they join.</p>
+<ul class="v-list">
+<li><b>A wallet for Magic Mouse Memories.</b> The wallet will be how you buy from us. Add money ahead of time, then pay for items, preorders and shipping from your balance, online or at our market table. You can even reserve a preorder while your deposit is on its way, with one week to fund it.</li>
+<li><b>One wallet, many shops.</b> As other small businesses join, the same balance will work in their shops too.</li>
+<li><b>Made by real people.</b> Everyone signs up with their real name, so you always know who you're dealing with.</li>
+<li><b>First looks for regulars.</b> Alerts for new drops and early access to preorders before they sell out.</li>
+</ul>
+<p class="v-foot">We're building this step by step. Sign up and turn on notifications to hear about each new piece, and each new feature, as we grow.</p>
+<div class="v-cta"><a class="btn" href="wallet.html">Sign up</a><button type="button" class="btn ghost" id="v-notify">Turn on notifications</button></div>
+</div>
+</section>
+
+<!-- GET STARTED -->
+<section id="start">
+<div class="start">
+<h2>Get started</h2>
+<p>Create your free account with your real first and last name and your email. If you own a business, you can add its name too.</p>
+<p class="s-note">Please use your official name, the one on your ID or bank account. Made-up names and nicknames aren't accepted, so everyone here can trust who they're dealing with.</p>
+<a class="btn" href="wallet.html" id="cta-acct">Create your account</a>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+<h2>How the wallet works</h2><p class="sub">Your wallet will be the only way to buy from our shop. Top it up ahead of time, then pay for items and preorders from your balance, and later at other small shops in the community.</p>
+<ol class="steps">
+<li><b>Create your account</b><p>Your real first and last name and your email, plus your business name if you have one. Your wallet comes with it.</p><div class="act"><a class="btn sm ghost" href="wallet.html" id="step-acct">Create your account</a></div></li>
+<li><b>Add funds to your wallet</b><p>Money you add shows as pending until we confirm it has arrived. Only confirmed funds can be spent.</p></li>
+<li><b>Preorder with a 50% deposit</b><p>Half the preorder total comes out of your confirmed wallet balance when you place it. Shipping isn't included in preorder prices; it's added to your total. Pay the rest, shipping included, within 3 weeks; you can pay a little at a time from My preorders on your account page.</p></li>
+<li><b>We start making it once it's paid in full</b><p>Nothing is made until 100% is paid. Then it's ready in 3 weeks or less, counted from the day it's paid in full. That's an estimate, and it can be sooner. Your account page shows a status bar: funds, printing and assembling, ready, shipped.</p></li>
+<li><b>If a preorder isn't paid in full in 3 weeks</b><p>It's cancelled automatically: 10% of the preorder total is kept as a cancellation fee and the rest goes back to your wallet. You can cancel yourself for free within 24 hours of placing it; after that the same 10% fee applies. Once it's paid in full and being made, message us instead.</p></li>
+<li><b>Buy with your confirmed balance</b><p>Items ready to buy and closet finds are paid from confirmed funds only.</p></li>
+<li><b>Shipping: each item says how it works</b><p>Items marked "U.S. shipping included" already have shipping in their price. When shipping is paid separately, we usually ship with USPS and you'll pay an estimated shipping amount at checkout. If the actual postage costs less, the difference goes straight back into your wallet.</p></li>
+</ol>
+<p class="catnote">Buying with your confirmed balance is open now for items marked "U.S. shipping included." Preorders with a 50% deposit are opening to members in stages. Separate shipping on regular items isn't open yet. Turn on alerts to hear the moment they are.</p>
+</section>
+
+<!-- YOUR WALLET -->
+<section id="wallet">
+<h2>Your wallet <span class="soon">Coming soon</span></h2>
+<div class="wallet" id="w-out"><p>Create your account to get a wallet. You'll see your balance here.</p><div class="act" style="margin-top:12px"><a class="btn sm" href="wallet.html">Create your account</a></div></div>
+<div class="wallet" id="w-in" hidden><p id="w-name">Signed in</p>
+<div class="bal"><div><small>Ready to spend</small><b id="w-avail">$0.00</b></div><div><small>Pending</small><b id="w-pend">$0.00</b></div></div>
+<div style="margin-top:12px"><a class="btn sm" href="wallet.html">Open wallet</a></div></div>
+</section>
+</main>
+
+<footer>
+<div id="foot-follow" class="foot-follow" hidden></div>
+<p><a href="install.html">How to add this app to your Home Screen</a></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="push-client.js?v=1"></script><script src="signup-gate.js?v=2"></script><!-- signup-gate v1 -->
+<script src="featured.js?v=4"></script>
+<!-- home-top v1: rewards-home.js (Earn points on Home) removed; points live in the account's Rewards tab -->
+<script>
+(()=>{
+// Old links to the in-person sale form now go to the seller-only page.
+if(/^#(sale|sales)$/.test(location.hash)){location.replace('sell.html'+location.hash);return}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=c=>'$'+((c||0)/100).toFixed(2);
+const LBL={preorder:'Preorder',regular:'Shop',clearance:'Closet',news:'News'};
+const ICON={preorder:'\u{1F4C5}',regular:'\u2728',clearance:'\u{1F4E6}',news:'\u{1F4E3}'};
+const NOTE={all:'Everything posted, newest first.',preorder:'Reserve before they\u2019re made. Each shows when preorders close.',regular:'Made items at their regular price.',clearance:'Used, older stock, prototype or display pieces, sold as-is at clearance prices.',news:'Announcements and updates from the shop.'};
+const EMPTY={all:'Nothing posted yet. Turn on alerts and we\u2019ll let you know when something new is up.',preorder:'No preorders open right now.',regular:'No shop items posted right now.',clearance:'No closet pieces posted right now.',news:'No news yet.'};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ---------- items ---------- */
+const SEEN='mmm-seen',ITEMS='mmm-items-cache';
+let pubCounts=null;// signed-out visitors: section counts only, items stay members-only
+let feed=[],seen=JSON.parse(localStorage.getItem(SEEN)||'null'),cat='all',query='';
+const API=(localStorage.getItem('mmm-api')||'').replace(/\/$/,'');
+function fmtDate(s){const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([], {month:'short',day:'numeric'})}
+function isNew(i){return seen&&!seen.includes(i.id)}
+function matches(i){if(cat!=='all'&&i.type!==cat)return false;if(!query)return true;return (i.title+' '+(i.text||'')+' '+(i.options||'')).toLowerCase().includes(query)}
+function picsHTML(i){const im=i.images||[];if(!im.length)return'';const wh=m=>m.width?`width="${+m.width}" height="${+m.height}"`:'';const alt=n=>esc(i.title)+(n?' photo '+(n+1):'');
+if(im.length===1)return `<div class="pics"><img src="${esc(API+im[0].url)}" alt="${alt(0)}" loading="lazy" ${wh(im[0])}></div>`;
+return `<div class="pics gal"><div class="gmw"><img class="gmain" src="${esc(API+im[0].url)}" alt="${alt(0)}" loading="lazy" ${wh(im[0])} data-img="${esc(im[0].id)}"><span class="gcount" aria-hidden="true">1 of ${im.length}</span></div><div class="gside"><div class="gthumbs" role="group" aria-label="More photos of ${esc(i.title)}">${im.map((m,n)=>`<button type="button" class="gth" data-img="${esc(m.id)}" aria-pressed="${n?'false':'true'}" aria-label="Show photo ${n+1} of ${im.length}"><img src="${esc(API+m.url)}" alt="" data-alt="${alt(n)}" loading="lazy" ${wh(m)}></button>`).join('')}</div></div></div>`}
+function post(i){
+ const buyable=i.type!=='news'&&i.price&&!(i.qty!=null&&+i.qty===0);
+ return `<article class="post${isNew(i)?' new':''}" id="item-${esc(i.id)}"><div class="meta"><span class="pill p-${esc(i.type)}">${esc(LBL[i.type]||'News')}</span><time>${esc(fmtDate(i.posted))}</time></div>${picsHTML(i)}${i.video&&i.video.url?`<video class="pvid" src="${esc(API+i.video.url)}" controls playsinline preload="metadata"></video>`:''}<h4>${esc(i.title)}</h4>${i.text?`<p class="desc">${esc(i.text)}</p>`:''}${i.options?`<p class="opts"><b>Options:</b> ${esc(i.options)}</p>`:''}${i.price||i.closes||i.qty!=null?`<div class="buyline">${i.price?`<span class="price">${esc(i.price)}</span>`:'<span></span>'}<small>${i.closes?'Preorders close '+esc(new Date(i.closes+'T12:00').toLocaleDateString([], {month:'short',day:'numeric'})):''}${i.closes&&i.qty!=null?' \u00b7 ':''}${i.qty!=null?(+i.qty?esc(i.qty)+' available':'Sold out'):''}</small></div>`:''}${buyable?`<p class="howbuy">Paid from your wallet balance. <a href="#how">How it works</a></p>`:''}</article>`}
+function renderFeed(){
+ const counts={all:feed.length,preorder:0,regular:0,clearance:0,news:0};feed.forEach(i=>{if(counts[i.type]!=null)counts[i.type]++});
+ if(pubCounts)Object.keys(counts).forEach(k=>{counts[k]+=(+pubCounts[k]||0)});const any=counts.all>0;
+ Object.keys(counts).forEach(k=>{const e=$('#n-'+k);if(e)e.textContent=any?' '+counts[k]:'';const b=$('#b-'+k);if(b)b.textContent=any?'('+counts[k]+')':''});
+ const ln=feed.find(i=>i.type==='news');$('#news-sub').textContent=ln?'Latest: '+ln.title:'Announcements, drops and what\u2019s coming next';
+ $$('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+ $('#catnote').textContent=NOTE[cat];
+ const list=feed.filter(matches);
+ $('#feed').innerHTML=list.length?list.map(post).join(''):`<div class="empty">${query?'Nothing matches \u201c'+esc(query)+'\u201d'+(cat!=='all'?' in '+esc(LBL[cat]):'')+'.':EMPTY[cat]}</div>`;
+ const top=feed.slice(0,8);
+ $('#latest').innerHTML=top.length?top.map(i=>{const im=(i.images||[])[0];return `<a class="mini" href="#item-${esc(i.id)}" data-id="${esc(i.id)}" data-type="${esc(i.type)}"><span class="im" ${im?`style="background-image:url('${esc(API+im.url)}')"`:''}>${im?'':ICON[i.type]||''}</span><div><span class="pill p-${esc(i.type)}">${esc(LBL[i.type]||'News')}</span><b>${esc(i.title)}</b><small>${i.price?esc(i.price):esc(fmtDate(i.posted))}</small></div></a>`}).join(''):`<div class="empty" style="flex:1">${EMPTY.all}</div>`;
+ $$('.mini').forEach(a=>a.onclick=e=>{if(cat!=='all'&&cat!==a.dataset.type||query){e.preventDefault();cat='all';query='';$('#q').value='';renderFeed();location.hash='item-'+a.dataset.id}});
+}
+function setCat(c,scroll){cat=c;renderFeed();if(scroll)document.getElementById('browse').scrollIntoView()}
+window.MMMSetCat=c=>{cat=c;query='';$('#q').value='';if(feed.length)renderFeed();else $$('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat))};
+$$('#cats button').forEach(b=>b.onclick=()=>setCat(b.dataset.cat));
+$$('.sbar,#news-btn').forEach(b=>b.onclick=()=>{query='';$('#q').value='';setCat(b.dataset.cat,true)});
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{query=e.target.value.trim().toLowerCase();renderFeed()},150)});
+
+function unseen(){return seen?feed.filter(i=>!seen.includes(i.id)):[]}
+function badge(){const n=unseen().length,d=$('#bell-dot');d.hidden=!n;d.textContent=n}
+function saveSeen(ids){seen=ids;localStorage.setItem(SEEN,JSON.stringify(ids));if('caches' in window)caches.open('mmm-seen').then(c=>c.put('seen',new Response(JSON.stringify(ids)))).catch(()=>{})}
+function markSeen(){if(document.visibilityState==='visible'&&feed.length){saveSeen([...new Set([...(seen||[]),...feed.map(i=>i.id)])]);badge();setTimeout(renderFeed,4000)}}
+async function notify(i){const title=(i.type==='preorder'?'New preorder':i.type==='clearance'?'Closet clearance':'Magic Mouse Memories')+': '+i.title;
+ try{if(Notification.permission==='granted'){const r=await navigator.serviceWorker?.ready;if(r)r.showNotification(title,{body:i.text||'',icon:'logo-round-192.png',tag:i.id,data:{url:'./#shop'}});else new Notification(title,{body:i.text||''})}}catch(e){}}
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+// Items posted in Seller admin come from the server (/api/catalog); items.json is the older fallback.
+async function loadFeed(){let d;try{const [c,old]=await Promise.allSettled([getJSON(API+'/api/catalog'),getJSON('items.json?t='+Date.now())]);
+ pubCounts=null;if(c.status!=='fulfilled'){try{pubCounts=(await getJSON(API+'/api/shop/counts')).counts||null}catch(e){}}
+ if(c.status!=='fulfilled'&&old.status!=='fulfilled')throw new Error('offline');
+ d={items:[...(c.status==='fulfilled'?c.value.items||[]:[]),...(old.status==='fulfilled'?old.value.items||[]:[])]};localStorage.setItem(ITEMS,JSON.stringify(d))}catch(e){d=JSON.parse(localStorage.getItem(ITEMS)||'{"items":[]}')}
+ feed=(d.items||[]).filter(i=>i&&i.id&&i.title).sort((a,b)=>String(b.posted).localeCompare(String(a.posted)));
+ if(seen===null){saveSeen(feed.map(i=>i.id))}else{const fresh=unseen();const notified=JSON.parse(localStorage.getItem('mmm-notified')||'[]');const todo=fresh.filter(i=>!notified.includes(i.id));
+  if(todo.length){toast(todo.length===1?'New: '+todo[0].title:todo.length+' new items posted');if(!pushOn())todo.slice(0,3).forEach(notify);localStorage.setItem('mmm-notified',JSON.stringify([...notified,...todo.map(i=>i.id)]))}}
+ renderFeed();badge();setTimeout(markSeen,2500);window.mmmSplashReady&&mmmSplashReady('feed');/* splash v2 */
+ if(location.hash.startsWith('#item-')){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}}
+
+/* ---------- alerts ---------- */
+const pushOn=()=>('Notification' in window)&&Notification.permission==='granted'&&localStorage.getItem('mmm-push')==='on';
+function bellState(){const granted=('Notification' in window)&&Notification.permission==='granted';const on=pushOn()||(granted&&!(window.MMMPush&&MMMPush.supported()));$('#bell').classList.toggle('on',on);$('#notify-card').hidden=on;const v=$('#v-notify');if(v){v.disabled=on;v.textContent=on?'Notifications are on':'Turn on notifications'}}
+async function enableNotify(){
+ const M=window.MMMPush;
+ try{
+  if(M&&M.supported()){await M.enable();bellState();toast('Alerts are on. You\u2019ll get one when a new item is posted.');return}
+  if(M&&M.why()==='home'){toast('On iPhone, add this app to your Home Screen first (Share \u203a Add to Home Screen), open it from there, then tap Turn on');return}
+  if(!('Notification' in window)){toast('This browser can\u2019t show notifications');return}
+  if(Notification.permission==='denied'){toast('Notifications are blocked. Turn them on in Settings for this app.');return}
+  const p=await Notification.requestPermission();bellState();if(p==='granted')toast('Alerts are on while the app is open');
+ }catch(e){bellState();
+  if(e.code==='denied')toast('Notifications are blocked. On iPhone: Settings \u203a Notifications \u203a MMM Sales \u203a Allow Notifications.');
+  else if(e.code==='home')toast('Add this app to your Home Screen first (Share \u203a Add to Home Screen), then open it from there');
+  else toast(e.message||'Couldn\u2019t turn on alerts. Try again.');}
+}
+function notifyGo(){if(localStorage.getItem('mmm-wallet-token')&&window.MMMSetup){localStorage.removeItem('mmm-setup-alerts');MMMSetup.start()}else location.href='wallet.html'}
+$('#notify-btn').onclick=notifyGo;$('#v-notify').onclick=notifyGo;
+$('#bell').onclick=()=>{if(!$('#notify-card').hidden||!('Notification' in window)||Notification.permission!=='granted')enableNotify();else document.getElementById('new').scrollIntoView()};
+
+/* ---------- account and wallet ---------- */
+// The wallet lives on the store credit page (wallet.html). This only reads it.
+const WAPI=(localStorage.getItem('mmm-wallet-api')||(location.hostname.endsWith('.pythonanywhere.com')?location.origin:'')).replace(/\/$/,'');
+async function loadWallet(){
+/* golive v1: practice-mode labels removed */
+ const tok=localStorage.getItem('mmm-wallet-token');if(!tok||!WAPI)return;
+ try{const r=await fetch(WAPI+'/api/wallet',{headers:{Authorization:'Bearer '+tok},cache:'no-store'});if(!r.ok)return;const w=await r.json();
+  $('#w-out').hidden=true;$('#w-in').hidden=false;$('#w-name').textContent='Signed in as '+(w.customer&&w.customer.name||'you');
+  $('#w-avail').textContent=money(w.availableCents);$('#w-pend').textContent=money(w.pendingCents);
+  $('#hdr-wallet').textContent='Wallet';window.MMMWallet={availableCents:w.availableCents,pendingCents:w.pendingCents};try{localStorage.setItem('mmm-wallet-last',JSON.stringify(window.MMMWallet))}catch(x){}window.dispatchEvent(new Event('mmm-wallet'));$('#cta-acct').textContent='Open your wallet';$('#step-acct').textContent='Open your wallet';
+ }catch(e){}}
+
+/* ---------- add to home screen ---------- */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let bip=null;
+function a2hsState(){$('#a2hs').hidden=standalone||localStorage.getItem('mmm-a2hs-hide')==='1'}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('#a2hs-go').textContent='Install';});
+$('#a2hs-go').onclick=async e=>{if(!bip)return;e.preventDefault();bip.prompt();try{const c=await bip.userChoice;if(c.outcome==='accepted'){localStorage.setItem('mmm-a2hs-hide','1');a2hsState()}}catch(x){}bip=null;$('#a2hs-go').textContent='Show me how'};
+window.addEventListener('appinstalled',()=>{localStorage.setItem('mmm-a2hs-hide','1');a2hsState()});
+$('#a2hs-no').onclick=()=>{localStorage.setItem('mmm-a2hs-hide','1');a2hsState();toast('You can still find the steps at the bottom of this page')};
+a2hsState();
+
+/* ---------- boot ---------- */
+bellState();loadFeed();loadWallet();
+setInterval(()=>{if(document.visibilityState==='visible')loadFeed()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadFeed()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(window.MMMPush)MMMPush.resync().then(bellState);
+})();
+</script>
+<script src="shipping.js?v=3"></script>
+<script src="social-icons.js?v=2"></script>
+<script src="community.js?v=13"></script><script src="newcomer-locks.js?v=1"></script><!-- newcomer-locks v1 --><script src="nobar-welcome.js?v=3"></script><!-- nobar-welcome v3 beta-switch -->
+<script src="pages.js?v=2"></script><script src="topbar.js?v=6"></script><!-- topbar v1 -->
+<script src="whats-new.js?v=3"></script><!-- whats-new v1 // home-top v1 // wallet-box v2 -->
+<script src="tester-chat.js?v=2"></script><!-- tester-chat v1 --><script src="tester-referrals.js?v=1"></script><!-- tester-referrals v1 -->
+<script src="votes.js?v=3"></script><script src="alert-view.js?v=1" defer></script><!-- alert-photo v1 -->
+<script src="gallery.js?v=1"></script>
+<script src="custom.js?v=6"></script>
+<script src="custom-orders.js?v=3"></script>
+<script src="shows.js?v=2"></script>
+<script src="giveaways.js?v=1"></script>
+<script src="desc-scroll.js?v=1"></script>
+<script src="member-setup.js?v=4"></script><script src="setup-badge.js?v=2"></script><!-- setup-badge v1 alerts-status v1 -->
+<script src="item-comments.js?v=2"></script>
+<script src="cats.js?v=4" defer></script><!-- cats v1 -->
+<script src="attention.js?v=1"></script>
+<script src="cats-alive.js?v=8" defer></script><!-- cats-alive v1 --><script src="cat-show.js?v=3" defer></script><!-- cat-show v1 // catrepair v1 --><!-- nosidecats v1: cats-topbar.js (side-walking cat) removed --><!-- cats-topbar v1 --><script src="cats-nobox.js?v=2" defer></script><!-- welcome-live v1 -->
+<script src="checkout.js?v=3"></script><!-- + pay-email v1 --><!-- checkout v1 -->
+<script src="preorders.js?v=3"></script><!-- + pay-email v1 --><!-- preorders v1 --><script src="market-pickup.js?v=2"></script><!-- market-pickup v1 -->
+<script src="app-update.js?v=4" defer></script>
+<link rel="stylesheet" href="peek-heads.css?v=2"><script src="peek-heads.js?v=5" defer></script><!-- nosidecats v1: forward-facing peeking heads, members only; cat-taps v1 --><script src="bonus-award.js?v=4" defer></script><!-- cat-taps v1: Bonus award button + cat award screen -->
+</body></html>

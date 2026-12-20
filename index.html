@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MMM private test</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(#fdf0f8,#f1e8ff);color:#5a3d7a;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.c{background:#fff;border-radius:20px;padding:28px 24px;max-width:340px;width:86%;box-shadow:0 6px 24px rgba(120,60,160,.15);text-align:center}
+h1{font-size:22px;margin:0 0 6px}p{font-size:15px;margin:0 0 18px;color:#7a5d96}input{font-size:18px;width:100%;box-sizing:border-box;padding:12px;border:2px solid #e4cff3;border-radius:12px;text-align:center}
+button{margin-top:14px;font-size:17px;font-weight:600;width:100%;padding:12px;border:0;border-radius:12px;color:#fff;background:linear-gradient(90deg,#e86aa8,#9b6ad8)}#pg-err{color:#c0305a;font-size:14px;margin-top:10px}</style></head>
+<body><form class="c" id="f"><h1>MMM private test</h1><p>For Ben and Paz only. Enter the passcode to open the test copy. Test data only: nothing here is sent or paid.</p>
+<input id="pg-pass" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Passcode" autofocus><button id="pg-go" type="submit">Open</button><div id="pg-err" hidden>That passcode isn't right.</div></form>
+<script>
+var H="77189b778ea5447ef39e6262d56afd79dc0a1f81cbe1573a3540b9256d1c951c";
+async function h(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mmm-private:"+s.toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function go(){try{localStorage.setItem('mmm-wallet-api','https://api.mmm-test.invalid');localStorage.setItem('mmm_intro_seen','1');localStorage.setItem('mmm_splash_seen','1');localStorage.setItem('mmm-setup-done','1');localStorage.setItem('mmm-setup-alerts','1');localStorage.setItem('mmm-wallet-token','vxtmbu4zoAT-4SKDbqa-fFyzreZ5CdehV04Epa20bTw');}catch(e){}location.replace("sales/home-icons.html")}
+try{if(localStorage.getItem("mmm-private-ok")===H)go()}catch(e){}
+document.getElementById("f").addEventListener("submit",async function(e){e.preventDefault();var v=document.getElementById("pg-pass").value.trim();
+if(await h(v)===H){localStorage.setItem("mmm-private-ok",H);go()}else{document.getElementById("pg-err").hidden=false}});
+</script></body></html>

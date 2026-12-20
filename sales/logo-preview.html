@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><script>/* private test copy: passcode gate */(function(){try{if(localStorage.getItem("mmm-private-ok")!=="77189b778ea5447ef39e6262d56afd79dc0a1f81cbe1573a3540b9256d1c951c"){document.documentElement.style.display="none";location.replace("/mmm-private-test/");}}catch(e){location.replace("/mmm-private-test/")}})();</script><meta name="robots" content="noindex,nofollow"><script src="/mmm-private-test/sales/mock-api.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Live logo preview · Magic Mouse Memories</title>
+<style>
+:root{--bg:#fbf8ff;--ink:#2d2650;--muted:#6b6290;--card:#fff;--line:#e6defa;--round:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{margin:0;background:var(--bg)}
+body{font:16px/1.45 var(--sans);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header .ttl{min-width:0;flex:1}header h1{font-size:17px;margin:0;line-height:1.15}header small{display:block;color:var(--muted);font-size:12.5px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+h2{font:800 20px var(--round);margin:26px 0 4px}
+.pv-note{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.mock{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(119,89,196,.1)}
+.mock header{position:static}
+.badge{width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #b9a6ea;background:#dcd0f3}
+.badge svg{width:100%;height:100%}
+.strip{height:50px;width:84px;flex:none}
+.strip svg{height:100%;width:100%}
+.big{border-radius:28px;padding:22px 18px;text-align:center;background:linear-gradient(135deg,#d9cdf3,#f6dcea 60%,#d6f5e7);box-shadow:0 10px 26px rgba(119,89,196,.18);color:#3b2f63}
+.big .bb{width:170px;height:170px;margin:0 auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #fff,0 0 0 7px #b9a6ea,0 12px 30px rgba(119,89,196,.28);background:#dcd0f3}
+.big .bb svg{width:100%;height:100%}
+.big .wide{max-width:330px;margin:0 auto}
+.big .name{font:800 26px/1.15 var(--round);margin:14px 0 2px;color:#3b2f63}
+.big .tag{font:700 15px var(--round);color:#7759c4}
+.now{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.now i{width:40px;height:40px;border-radius:50%;background:url(logo-round-192.png) center/cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #b9a6ea}
+</style>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="cats.css?v=1">
+</head><body data-no-cats>
+<header><div class="ttl"><h1>Live logo preview</h1><small>Magic Mouse Memories</small></div></header>
+<main>
+<p class="pv-note">A preview of a moving logo made from your cat drawing. Nothing on the shop has changed: your current logo stays until you pick one.</p>
+<div class="now"><i></i>Your logo today</div>
+
+<h2>A. Round badge in the header</h2>
+<p class="pv-note">Same size and spot as your logo now. The grey cat breathes, the other two blink, and the stars twinkle.</p>
+<div class="mock"><header><div class="badge" data-logo="badge"></div><div class="ttl"><h1>Magic Mouse Memories</h1><small>Preorders, shop and closet</small></div></header></div>
+
+<h2>B. Cat row in the header</h2>
+<p class="pv-note">The three cats side by side, a little wider than the round logo.</p>
+<div class="mock"><header><div class="strip" data-logo="wide"></div><div class="ttl"><h1>Magic Mouse Memories</h1><small>Preorders, shop and closet</small></div></header></div>
+
+<h2>Big version for the front page</h2>
+<div class="big"><div class="bb" data-logo="badge"></div><div class="name">Magic Mouse Memories</div><div class="tag">Unique 3D prints that bring the magic home to families.</div></div>
+<div class="big" style="margin-top:14px"><div class="wide" data-logo="wide"></div><div class="name">Magic Mouse Memories</div><div class="tag">Unique 3D prints that bring the magic home to families.</div></div>
+<p class="pv-note" style="margin-top:14px">If your phone has Reduce Motion turned on, the cats sit still.</p>
+</main>
+<script src="cats.js?v=1"></script>
+<script>
+[].forEach.call(document.querySelectorAll('[data-logo]'), function (el) {
+  el.appendChild(MMMCats.logo({ badge: el.dataset.logo === 'badge', label: 'Magic Mouse Memories cats' }));
+});
+</script>
+</body></html>

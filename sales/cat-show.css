@@ -1,0 +1,47 @@
+/* cat-show v1: the cat show in the welcome box (see cat-show.js). Decoration only. */
+.welcome .mc-stage.cs-on{width:min(460px,100%);height:160px;margin:0 auto 4px}
+@media (min-width:600px){.welcome .mc-stage.cs-on{height:190px}}
+.mc-stage.cs-on>.mc-c,.mc-stage.cs-on>.mc-floor,.mc-stage.cs-on>:not(.cs-stage):not(.cs-pause){display:none!important}
+.cs-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:14px}
+.cs-stage::after{content:"";position:absolute;left:4%;right:4%;bottom:5%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(155,132,217,.22),rgba(155,132,217,0));z-index:0}
+.cs-cat{position:absolute;bottom:9%;left:0;z-index:3;will-change:transform}
+.cs-cat .ci,.cs-cat .cr{position:absolute;inset:0;display:block}
+.welcome .cs-cat img,.cs-cat img{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%!important;height:100%;max-width:none;margin:0!important;border-radius:0!important;box-shadow:none!important;display:block;user-select:none;-webkit-user-drag:none}
+.cs-prop{position:absolute;bottom:9%;left:0;display:none;z-index:2;transform-origin:50% 100%;will-change:transform}
+.cs-strand{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cs-hand{position:absolute;left:0;top:0;display:none!important;z-index:4;transform-origin:90% 91.67%;will-change:transform}
+.cs-hand svg{display:block}
+.cs-bubble{position:absolute;top:4%;left:50%;z-index:5;transform:translateX(-50%) scale(.9);opacity:0;transition:opacity .3s,transform .3s;background:#fff;border:2px solid #e9c7cf;border-radius:14px;padding:5px 10px;font:600 13px/1.3 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#4a3f3a;max-width:88%;width:max-content;text-align:center;box-shadow:0 2px 0 #e9c7cf}
+.cs-bubble b{color:#c06b82}
+.cs-bubble.on{opacity:1;transform:translateX(-50%) scale(1)}
+.cs-zzz{position:absolute;z-index:5;font:italic 600 15px/1 Georgia,serif;color:#8b7d9a;opacity:0;transition:opacity .5s}
+.cs-zzz span{display:inline-block;animation:csFloat 2.4s ease-in-out infinite}
+.cs-zzz span:nth-child(2){animation-delay:.4s;font-size:12px}.cs-zzz span:nth-child(3){animation-delay:.8s;font-size:10px}
+@keyframes csFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cs-hearts{position:absolute;z-index:5;width:40px;height:30px;pointer-events:none}
+.cs-hearts i{position:absolute;bottom:0;font-style:normal;color:#ef8fb0;font-size:13px;opacity:0}
+.cs-hearts i:nth-child(2){left:12px;font-size:10px}.cs-hearts i:nth-child(3){left:22px;font-size:12px}
+.cs-hearts.on i{animation:csHeart 1.6s ease-out infinite}
+.cs-hearts.on i:nth-child(2){animation-delay:.5s}.cs-hearts.on i:nth-child(3){animation-delay:1s}
+@keyframes csHeart{0%{opacity:0;transform:translateY(4px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.1)}}
+.cs-pause{position:absolute;right:2px;bottom:2px;z-index:6;width:28px;height:28px;padding:5px;border:1px solid rgba(155,132,217,.35);border-radius:50%;background:rgba(255,255,255,.75);color:#8a6cc8;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:.75}
+.cs-pause:focus-visible{outline:3px solid #b9a3ee;outline-offset:2px;opacity:1}
+.cs-pause svg{display:block;width:100%;height:100%;fill:currentColor}
+.cs-pause .pl{display:none}.cs-pause.is-paused .pl{display:block}.cs-pause.is-paused .pa{display:none}
+/* the opening screen: the new cats replace the older cartoon cats once their drawings are in */
+#mmm-splash .sp-play.cs-sp>.sp-c,#mmm-splash .sp-play.cs-sp>.sp-yarn,#mmm-splash .sp-play.cs-sp>.sp-n{display:none!important}
+/* intro-show v1: the whole show plays on the opening screen; same layout as in the welcome box */
+#mmm-splash .sp-play.cs-sp>.sp-floor{display:none!important}
+#mmm-splash .sp-play>.cs-stage{border-radius:0}
+
+/* catrepair v1: no hand for Loki's pats, "smack!" words instead; slightly brighter, crisper cats */
+.cs-smack{position:absolute;z-index:6;pointer-events:none;transform-origin:100% 60%;animation:csSmack .85s ease-out forwards;white-space:nowrap}
+.cs-smack b{display:block;font:900 1em/1 "Comic Sans MS","Chalkboard SE","Marker Felt",system-ui,sans-serif;color:#ff6fa3;letter-spacing:.02em;-webkit-text-stroke:.09em #7a2e52;paint-order:stroke fill;text-shadow:0 .08em 0 #fff}
+.cs-smack .ln{position:absolute;width:.55em;height:.12em;background:#7a2e52;border-radius:.1em;right:-.7em}
+.cs-smack .l1{top:.05em;transform:rotate(-28deg)}.cs-smack .l2{top:.42em}.cs-smack .l3{top:.8em;transform:rotate(28deg)}
+@keyframes csSmack{0%{opacity:0;transform:translate(-100%,-50%) rotate(var(--r)) scale(.3)}18%{opacity:1;transform:translate(-100%,-50%) rotate(var(--r)) scale(1.25)}35%{transform:translate(-100%,-50%) rotate(var(--r)) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-100%,-90%) rotate(var(--r)) scale(1)}}
+.cs-cat img{filter:saturate(1.18) brightness(1.04) contrast(1.04)}
+/* catrepair v1: on the opening screen the cats walk right under the name, close enough to brush the words; the speech bubble stays readable on top */
+#mmm-splash .sp-play.cs-sp{margin-top:-56px}
+#mmm-splash .sp-play.cs-sp .cs-stage{z-index:3}
+.mmm-sp-intro #mmm-splash .sp-play.cs-sp .cs-bubble{top:12%}

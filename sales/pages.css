@@ -1,0 +1,43 @@
+/* member-pages v1: separate pages for members. Home = welcome + news; #shop = Shop by section; #items = item list. */
+/* No Member Hub card on the home page; the hub and every member page are in the Menu. */
+#cm-hub-card,.cm-hubcard,body.mmm-hub-on #cm-hub-card{display:none!important}
+/* Members never see sign-up prompts or the header wallet (the wallet and balance are in the Menu). */
+body.mmm-member #hdr-wallet,body.mmm-member .w-guest,body.mmm-member #w-join,body.mmm-member #w-menu,body.mmm-member #members-only,
+body.mmm-member #notify-card,body.mmm-member #start,body.mmm-member #w-out,body.mmm-member .v-cta,body.mmm-member #news-btn{display:none!important}
+body.mmm-guest #news-btn,body.mmm-guest #pg-bar,body.mmm-guest #pg-info,body.mmm-guest #b-all-bar,body.mmm-guest .w-member{display:none!important}
+
+/* Page bar (Back + title) on the shop and item pages */
+.pg-bar{display:none;align-items:center;gap:10px;margin:2px 0 10px}
+.pg-back{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid rgba(155,132,217,.4);background:linear-gradient(135deg,#fff,#f6effd);color:#4f3a9a;font:800 14px var(--sans,system-ui);cursor:pointer}
+.pg-bar b{font-size:18px;color:#5b3f8f}
+body.mmm-member[data-pg=shop] .pg-bar,body.mmm-member[data-pg=items] .pg-bar{display:flex}
+
+/* Home (members): welcome, then news, then How buying works / Our vision */
+body.mmm-member[data-pg=home] #sections,body.mmm-member[data-pg=home] #new,body.mmm-member[data-pg=home] #loved,body.mmm-member[data-pg=home] #a2hs,
+body.mmm-member[data-pg=home] #cats,body.mmm-member[data-pg=home] #q,body.mmm-member[data-pg=home] #catnote,body.mmm-member[data-pg=home] #fx-tools{display:none!important}
+/* Shop page: section bars, Most loved, What's new */
+body.mmm-member[data-pg=shop] .welcome,body.mmm-member[data-pg=shop] #browse,body.mmm-member[data-pg=shop] #pg-info,body.mmm-member[data-pg=shop] #a2hs{display:none!important}
+/* Items page: categories, search and the items */
+body.mmm-member[data-pg=items] .welcome,body.mmm-member[data-pg=items] #sections,body.mmm-member[data-pg=items] #new,body.mmm-member[data-pg=items] #loved,
+body.mmm-member[data-pg=items] #pg-info,body.mmm-member[data-pg=items] #a2hs,body.mmm-member[data-pg=items] #cats [data-cat=news]{display:none!important}
+body.mmm-member[data-pg=items] #browse > h2,body.mmm-member[data-pg=items] #browse > .sub{display:none}
+
+/* About the shop boxes under the news */
+#pg-info{display:grid;gap:10px;margin-top:6px}
+.pg-info{border-radius:16px;background:linear-gradient(135deg,#fff,#f8f1fd);border:1px solid rgba(155,132,217,.35);padding:0 14px}
+.pg-info summary{list-style:none;cursor:pointer;padding:13px 0;display:flex;flex-direction:column;gap:2px}
+.pg-info summary::-webkit-details-marker{display:none}
+.pg-info summary b{color:#5b3f8f;font-size:15.5px}
+.pg-info summary b::after{content:" \203A";color:#9b84d9}
+.pg-info[open] summary b::after{content:" \2304"}
+.pg-info summary small{color:var(--muted,#7a6f93);font-size:12.5px}
+.pg-info ol,.pg-info ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px;font-size:14px}
+.pg-info li p{margin:3px 0 0}
+
+/* All items bar */
+.sbar.b-all{background:linear-gradient(135deg,#fff,#eef8f3)}
+
+/* Wallet with balance in the Menu */
+.cm-wallet{text-decoration:none;color:inherit}
+.cm-bal{flex:none;font-weight:800;font-size:16px;color:#3f8f6c;margin-left:auto;padding-left:8px}
+.cm-hi{margin:0 0 8px;font-weight:800;color:#5b3f8f}

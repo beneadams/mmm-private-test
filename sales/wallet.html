@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en"><head><script>/* private test copy: passcode gate */(function(){try{if(localStorage.getItem("mmm-private-ok")!=="77189b778ea5447ef39e6262d56afd79dc0a1f81cbe1573a3540b9256d1c951c"){document.documentElement.style.display="none";location.replace("/mmm-private-test/");}}catch(e){location.replace("/mmm-private-test/")}})();</script><meta name="robots" content="noindex,nofollow"><script src="/mmm-private-test/sales/mock-api.js"></script>
+<script>/* newcomer-view v1: Seller admin's "Newcomer view" button opens ?newcomer=1. In that tab the shop forgets who is signed in (it uses a blank, separate storage), so you see exactly what a brand-new visitor sees. Your real sign-in is not touched. */(function(){try{var S=sessionStorage,F='mmm-newcomer',K='mmm-newcomer-store',q=/[?&]newcomer=(1|0)\b/.exec(location.search);if(q&&q[1]==='0'){S.removeItem(F);S.removeItem(K);return}if(q){S.setItem(F,'1');S.removeItem(K)}if(S.getItem(F)!=='1')return;var d={};try{d=JSON.parse(S.getItem(K)||'{}')||{}}catch(e){d={}}function sv(){try{S.setItem(K,JSON.stringify(d))}catch(e){}}var m={getItem:function(k){k=String(k);return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[String(k)]=String(v);sv()},removeItem:function(k){delete d[String(k)];sv()},clear:function(){d={};sv()},key:function(i){var a=Object.keys(d);return i<a.length?a[i]:null}};Object.defineProperty(m,'length',{get:function(){return Object.keys(d).length}});Object.defineProperty(window,'localStorage',{value:m,configurable:true});window.MMMNewcomerView=true;document.documentElement.classList.add('mmm-newcomer-view');function pill(){if(document.getElementById('mmm-nv'))return;var p=document.createElement('div');p.id='mmm-nv';p.setAttribute('role','status');p.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:#4f3a9a;color:#fff;font:600 13px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(40,20,90,.3);white-space:nowrap';p.innerHTML='<span>Newcomer view</span><a href="admin.html?newcomer=0" style="color:#4f3a9a;background:#fff;border-radius:999px;padding:5px 11px;text-decoration:none">Exit</a>';p.querySelector('a').addEventListener('click',function(){try{S.removeItem(F);S.removeItem(K)}catch(e){}});document.body.appendChild(p)}if(document.body)pill();else document.addEventListener('DOMContentLoaded',pill)}catch(e){}})();</script><!-- newcomer-view v1 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Add funds · Magic Mouse Memories</title>
+<meta name="theme-color" content="#e6dbf7">
+<link rel="icon" href="favicon-v4-64.png?v=4" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MMM Sales">
+<meta name="application-name" content="MMM Sales">
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="app-icon-v4-180.png?v=4"><!-- homescreen-meta v1 -->
+<style>
+:root{--bg:#14112b;--bg2:#1b1739;--card:#231f4a;--card2:#2c2759;--ink:#f4f1ff;--muted:#a9a3cf;--line:#3b3570;--brand:#d63384;--brand2:#7b5cff;--ok:#2fbf71;--warn:#ffb020;--bad:#ff5d6c;--r:18px;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans)}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,#2b206e,rgba(43,32,110,.95));backdrop-filter:blur(12px);display:flex;align-items:center;gap:12px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.logo{width:38px;height:38px;border-radius:50%;flex:none;background:url(logo-round-192.png) center/cover}header>div:nth-child(2){min-width:0}header h1{font-size:17px;margin:0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{color:var(--muted);font-size:12.5px;display:block}
+header a{margin-left:auto;color:#fff;font:600 14px var(--sans);white-space:nowrap;flex:none;text-decoration:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h2{font-size:23px;margin:4px 2px 2px}.sub{color:var(--muted);margin:0 2px 16px;font-size:14.5px}
+.test{display:flex;gap:10px;align-items:flex-start;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.55);color:#ffe1a0;border-radius:14px;padding:10px 12px;font-size:13.5px;margin-bottom:16px}
+.test b{flex:none;background:var(--warn);color:#1a1300;border-radius:6px;padding:1px 7px;font-size:11.5px;letter-spacing:.04em;margin-top:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 14px}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:9px}
+.lead{margin:0 0 10px;color:var(--muted);font-size:14px}
+.num{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--brand2),var(--brand));display:inline-grid;place-items:center;font-size:13px;flex:none}
+.hero{background:linear-gradient(140deg,#3a2b8f,#5b2a7e 60%,#7c2464);border:0;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.hero h3{font-size:15px;font-weight:600;color:#e6defc}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.bal div{background:rgba(10,8,30,.28);border-radius:14px;padding:12px 14px}
+.bal b{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:2px}.bal small{color:#d7cff5;font-size:13px}
+.bal div:last-child b{color:#ffd27e}
+.hero p{font-size:13px;color:#dcd3fa;margin:12px 2px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 0}
+input{display:block;width:100%;margin-top:6px;padding:12px 13px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px var(--sans);outline:none}
+input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(123,92,255,.25)}
+.money{position:relative}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;margin-top:3px}.money input{padding-left:28px;font-variant-numeric:tabular-nums}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 2px}.amts button{padding:13px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 17px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}
+.amts button.on{background:linear-gradient(135deg,var(--brand2),var(--brand));border-color:transparent}
+.terms{list-style:none;margin:6px 0 4px;padding:0;font-size:14px;color:#d2cdef}
+.terms li{position:relative;padding:9px 0 9px 26px;border-top:1px solid var(--line)}.terms li:first-child{border-top:0}
+.terms li:before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--brand2)}
+.draft{font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:auto;white-space:nowrap}
+.check{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:15px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;cursor:pointer}.check input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--brand)}
+.summary{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px;margin:2px 0 4px}.summary span{color:var(--muted)}.summary b{text-align:right;font-variant-numeric:tabular-nums}
+.summary .total{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;color:var(--ink);font-weight:700}.summary .total+b{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:19px}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;font:700 17px var(--sans);margin-top:14px;cursor:pointer;box-shadow:0 8px 22px rgba(214,51,132,.3)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;font-size:15px;padding:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:340px){.two{grid-template-columns:1fr}}
+.af-rules{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.4}.af-rules b{color:var(--ink)}.af-err{color:var(--bad);font-size:13px;margin:6px 2px 0}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+.msg{padding:11px 13px;border-radius:12px;margin-top:12px;font-size:14.5px}.msg.ok{background:rgba(47,191,113,.13);border:1px solid rgba(47,191,113,.5);color:#8ff0bb}.msg.bad{background:rgba(255,93,108,.13);border:1px solid rgba(255,93,108,.55);color:#ffb3ba}.msg.wait{background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.5);color:#ffd27e}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}.row:first-child{border-top:0}.row small{color:var(--muted);display:block}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--card2)}.p-COMPLETED{background:rgba(47,191,113,.2);color:#8ff0bb}.p-PENDING{background:rgba(255,176,32,.18);color:#ffd27e}.p-FAILED{background:rgba(255,93,108,.2);color:#ffb3ba}
+[hidden]{display:none!important}
+textarea{display:block;width:100%;margin-top:6px;padding:12px 13px;min-height:72px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px var(--sans);outline:none;resize:vertical}
+textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(123,92,255,.25)}
+.uname{position:relative}.uname span.at{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;margin-top:3px}.uname input{padding-left:30px}
+.hint{font-size:13px;margin:6px 2px 0;color:var(--muted)}.hint.ok{color:#1d7f4c}.hint.bad{color:#b4233a}
+.pv{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}.pv b{display:block;font-size:16px}.pv small{color:var(--muted);display:block;margin-bottom:6px}.pv div{margin-top:4px}
+.private{background:rgba(123,92,255,.12);border:1px solid rgba(123,92,255,.4);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);margin-top:10px}
+/* Sign-up steps: the field you tap is the field you see, and errors sit next to it */
+html{scroll-padding-top:calc(84px + env(safe-area-inset-top));scroll-padding-bottom:24px}
+.fld{margin-top:12px}.fld>label:not(.check){margin:0}.two .fld{margin-top:12px;min-width:0}
+input,textarea,select{scroll-margin-top:calc(110px + env(safe-area-inset-top));scroll-margin-bottom:24px}
+.fld:focus-within>label:not(.check){color:var(--brand2);font-weight:600}
+.step{transition:box-shadow .2s,border-color .2s}.step:focus-within{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(123,92,255,.16)}
+.check:focus-within{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(123,92,255,.2)}
+input[aria-invalid=true]{border-color:var(--bad)!important;box-shadow:0 0 0 3px rgba(255,93,108,.18)!important}
+.check.bad{border-color:var(--bad)}
+.ferr{margin:6px 2px 0;font-size:13.5px;font-weight:600;color:#b4233a}.ferr:before{content:"\26A0\FE0E  "}
+.jump{margin:-8px 2px 14px;font-size:14.5px;color:var(--muted)}.jump a{color:var(--brand2);font-weight:700}
+.welcome{margin:0 0 14px}.welcome .btn{margin-top:10px}
+@media (max-width:360px){.amts{grid-template-columns:repeat(2,1fr)}.bal b{font-size:23px}}
+</style>
+<link rel="stylesheet" href="theme.css?v=3">
+<style>
+/* Account page: profile + sign-in cards (pastel, compact, iPhone-friendly) */
+.card.acct{padding:16px 16px 14px;border-radius:20px}
+.acct-h{font-size:17px!important;margin:0 0 4px!important;color:var(--ink)}
+.acct-h .ico{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;background:var(--lav-soft,#efe9fb);color:var(--lav-ink,#4f3a9a);font-size:16px;flex:none}
+.acct-lead{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.4}
+.acct .grp{border-top:1px solid var(--line);padding:12px 0 2px}
+.acct .grp>label:first-child{margin-top:0}
+.grp-h{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--lav-ink,#4f3a9a);margin:0 0 8px}
+.opt{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+.acct label{font-size:14px;margin-top:10px}
+.toggles{display:grid;gap:8px}
+.toggles .check{margin:0;padding:11px 12px;background:var(--bg2);font-size:15px;align-items:center}
+.toggles .check small{color:var(--muted);font-size:13px}
+.toggles .check input{margin:0}
+.acct .pv{background:linear-gradient(135deg,var(--pink-soft,#fdf1f6),var(--lav-soft,#efe9fb));border:1px solid #eadff6;margin-top:14px}
+.acct .pv small{font-size:12.5px}
+.acct .btn{margin-top:12px}
+.status{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin:8px 0 4px;border:1px solid var(--line);background:var(--bg2)}
+.status b{display:block;font-size:15.5px;line-height:1.25}.status small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35;margin-top:2px}
+.status .light{width:14px;height:14px;border-radius:50%;flex:none;background:#c9cbd1}
+.status.on{background:var(--mint-soft,#e6f9f0);border-color:#a8e3c8}.status.on b{color:var(--mint-ink,#1e6a4f)}
+.status.on .light{background:#22b573;box-shadow:0 0 0 4px rgba(34,181,115,.18),0 0 10px rgba(34,181,115,.6)}
+.status.off{background:#fdf0f2;border-color:#f3c3cc}.status.off b{color:#962a42}
+.status.off .light{background:#e0435f;box-shadow:0 0 0 4px rgba(224,67,95,.15),0 0 10px rgba(224,67,95,.5)}
+.devs{display:grid;gap:6px;margin-top:8px}
+.dev{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.dev-t{min-width:0}.dev-t b{display:block;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dev-t small{display:block;color:var(--muted);font-size:12.5px}
+.mini{flex:none;background:transparent;border:1px solid #e3d8f3;color:var(--muted);border-radius:10px;padding:6px 10px;font:600 13px var(--sans);cursor:pointer}
+.linkbtn{display:block;background:none;border:0;padding:10px 2px 2px;color:var(--lav-ink,#4f3a9a);font:600 14px var(--sans);cursor:pointer;text-align:left}
+.safe{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--lav-soft,#efe9fb);color:#47388a;font-size:13px;line-height:1.4}
+.more{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.more summary{cursor:pointer;font:600 14px var(--sans);color:var(--lav-ink,#4f3a9a);padding:4px 2px}
+.more .btn{margin-top:10px}
+</style>
+<link rel="stylesheet" href="cats.css?v=1"><!-- cats v1 -->
+<link rel="stylesheet" href="cats-alive.css?v=6"><!-- cats-alive v2: peeks -->
+<!-- mmm-brand:start -->
+<style id="mmm-brand-font">/* noloading v1: loading-screen styles removed; shop title font and logo kept */
+@font-face{font-family:"MMM Title";font-weight:600;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+.logo{background-image:url(brand/logo.png?v=3)!important}
+</style>
+<script src="brand/splash.js?v=11"></script>
+<!-- mmm-brand:end -->
+<script src="member-gate.js?v=5"></script><script src="link-signin.js?v=2"></script><!-- magic-link v1 --><script src="profile-fix.js?v=1"></script><!-- profile-review v1 -->
+<script src="topup-email.js?v=3"></script><!-- topup-email v1 + pay-email v1 --><script src="zelle-addfunds.js?v=3"></script><!-- zelle-addfunds v1, venmo-beta v2 -->
+<link rel="preload" as="image" href="catsnew/aegon-sit.webp?v=1"><link rel="preload" as="image" href="catsnew/loki-lie.webp?v=1"><link rel="preload" as="image" href="catsnew/kloie-sit.webp?v=1">
+</head><body><!-- noloading v1: no loading screen markup -->
+
+<header data-tbs="1"><div class="ttl"><h1 id="tb-title">Wallet</h1></div></header><!-- topbar v1 -->
+<main>
+<div class="msg bad" id="noserver" hidden>The credit server isn't connected. Open this page with <code>?api=</code> and the server address.</div>
+
+<div id="join" hidden>
+<h2 id="j-title" tabindex="-1">Create your account</h2><p class="sub">Free, about a minute. Your account comes with a wallet: add money once, then use it for items, preorders and shipping.</p>
+<p class="jump">Already a member? <a href="#si-card" id="j-to-signin">Sign in instead</a></p>
+<form id="j-form" novalidate autocomplete="on">
+<div class="card step" id="j-step1"><h3><span class="num">1</span>Your real name</h3>
+<p class="fine" style="text-align:left;margin:4px 0 0">Use your real, legal first and last name, as it appears on your ID or bank account. Nicknames and made-up names aren't accepted: every account here belongs to a real person.</p>
+<div class="two"><div class="fld"><label for="j-first">First name</label><input id="j-first" name="given-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required aria-describedby="j-first-err"><p class="ferr" id="j-first-err" role="alert" hidden></p></div>
+<div class="fld"><label for="j-last">Last name</label><input id="j-last" name="family-name" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" required aria-describedby="j-last-err"><p class="ferr" id="j-last-err" role="alert" hidden></p></div></div>
+<div class="fld"><label for="j-biz">Business name <span style="opacity:.8">(optional)</span></label><input id="j-biz" name="organization" autocomplete="organization" autocapitalize="words" enterkeyhint="next" placeholder="Only if you own a business"></div>
+<div class="fld"><!-- WEBSITE-LINK --><label for="j-site">Your website <span style="opacity:.8">(optional)</span></label><input id="j-site" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="200" placeholder="yourshop.com" aria-describedby="j-site-err"><p class="ferr" id="j-site-err" role="alert" hidden></p></div></div>
+<div class="card step" id="j-step2"><h3><span class="num">2</span>Your email</h3>
+<div class="fld"><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required aria-describedby="j-email-err"><p class="ferr" id="j-email-err" role="alert" hidden></p></div>
+<div class="private">Your real name and email stay private. Only you and the shop see them.</div></div>
+<div class="card step" id="j-step3"><h3><span class="num">3</span>Your username</h3>
+<div class="fld"><label for="j-user">Username</label><div class="uname"><span class="at" aria-hidden="true">@</span><input id="j-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="done" aria-describedby="j-user-hint j-user-err" required></div>
+<p class="hint" id="j-user-hint" aria-live="polite">This is the name people see on your comments and hearts. 3 to 20 letters, numbers, _ or .</p><p class="ferr" id="j-user-err" role="alert" hidden></p></div>
+<p class="fine" style="text-align:left">Other members see your username, plus anything you choose to share on your profile later.</p></div>
+<div class="card step" id="j-step4"><h3><span class="num">4</span>Confirm and create</h3>
+<div class="fld"><label class="check" for="j-real"><input type="checkbox" id="j-real" aria-describedby="j-real-err"><span>This is my real, legal name, and I'm the person this account is for.</span></label><p class="ferr" id="j-real-err" role="alert" hidden></p></div>
+<button class="btn" id="j-go" type="submit">Create account</button>
+<div id="j-msg" aria-live="polite"></div></div>
+</form>
+<div class="card" id="si-card" tabindex="-1" style="margin-top:22px"><h3>Already a member? Sign in</h3>
+<div id="ml-box">
+<div id="ml-form">
+<p class="fine" style="text-align:left;margin-top:0">Type the email you signed up with. We'll email you a link. Tap it and you're in. No password, no code.</p>
+<label>Your email<input id="ml-email" autocapitalize="none" enterkeyhint="send" type="email" autocomplete="email" inputmode="email"></label>
+<button class="btn" type="button" id="ml-send">Email me a sign-in link</button>
+</div>
+<div id="ml-wait" hidden>
+<div class="msg ok" role="status"><b>Check your email.</b> We sent a sign-in link to <b id="ml-to"></b>. Tap it on this phone. <span id="ml-where"></span></div>
+<p class="fine" style="text-align:left">Waiting for you to tap the link&hellip; The link works for 15 minutes. Not there? Check spam.</p>
+<button class="btn ghost" type="button" id="ml-again">Send a new link</button>
+<button class="btn ghost" type="button" id="ml-other">Use a different email</button>
+</div>
+<div id="ml-msg" aria-live="polite"></div>
+</div>
+<div id="si-old" hidden>
+<button class="btn" type="button" id="si-pk" hidden style="display:none"></button><!-- no-faceid v1 -->
+<div id="si-email-box" hidden>
+<button class="btn ghost" type="button" id="si-email-open">Email me a sign-in code</button>
+<div id="si-email-form" hidden>
+<label>Your email<input id="si-email" autocapitalize="none" enterkeyhint="send" type="email" autocomplete="email" inputmode="email"></label>
+<button class="btn" type="button" id="si-send">Send code</button>
+<div id="si-code-row" hidden><label>6-digit code from the email<input id="si-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label>
+<button class="btn" type="button" id="si-verify">Sign in</button></div></div></div>
+<p class="fine" id="si-none" style="text-align:left" hidden>Signed up on another phone? Tap Sign in and we'll email you a link to sign in here.</p>
+</div>
+<div id="si-msg" aria-live="polite"></div></div>
+</div>
+
+<div id="acct" hidden>
+<div class="msg ok welcome" id="welcome" role="status" tabindex="-1" hidden><b id="welcome-t">Your account is ready.</b><div>To sign in later, or on a new phone, tap Sign in and we'll email you a link. No password needed.</div><button class="btn" type="button" id="welcome-go" hidden style="display:none"></button></div>
+<div class="card hero"><h3 class="wb2-h"><span class="wb2-t">Wallet</span><span class="wb2-r"><span id="hello" class="wb2-hi">Your credit</span><button type="button" class="wb2-cpill" id="wb2-claim" hidden><span aria-hidden="true">&#127872;</span>Claim</button></span></h3>
+<div class="bal"><div><small>Ready to spend</small><b id="avail">$0.00</b></div><div><small>On the way</small><b id="pending">$0.00</b></div></div>
+<div class="wb2-wrap" id="wb2-wrap" hidden><a class="wb2-ptsbox" href="#rewards"><span class="wb2-n" id="wb2-n">0</span><small id="wb2-u">points</small><span class="wb2-w" id="wb2-w"></span></a><button type="button" class="wb2-dot" id="wb2-dot" hidden></button></div>
+<p>Bank transfers usually take a few business days. Money on the way can be spent once the transfer clears.</p></div>
+
+<div class="card acct" id="profile"><h3 class="acct-h"><span class="ico" aria-hidden="true">&#9786;</span>Your community profile</h3>
+<p class="acct-lead">Your real name and email stay private. Members see your username and only what you turn on.</p>
+<div class="grp">
+<label for="p-user">Username<div class="uname"><span class="at" aria-hidden="true">@</span><input id="p-user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" aria-describedby="p-user-hint"></div></label>
+<p class="hint" id="p-user-hint" aria-live="polite">Shown on your comments. 3 to 20 letters, numbers, _ or .</p>
+<label for="p-about">About me <span class="opt">optional</span><textarea id="p-about" maxlength="160" rows="2" placeholder="What you love or make"></textarea></label>
+<label for="p-area">Area <span class="opt">optional</span><input id="p-area" maxlength="40" placeholder="City or state, e.g. Ocala, FL"></label><div id="p-area-blk" hidden style="margin:-4px 0 10px;padding:9px 11px;border-radius:12px;border:1px solid #c9405a;background:rgba(201,64,90,.14);font-size:14px"></div><!-- area-block v1 -->
+<!-- WEBSITE-LINK --><label for="p-bizedit">Business name <span class="opt">optional</span><input id="p-bizedit" maxlength="80" autocomplete="organization" autocapitalize="words" placeholder="Only if you own a business"></label>
+<label for="p-site">Business website <span class="opt">optional</span><input id="p-site" type="url" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200" placeholder="yourshop.com"></label>
+<p class="hint">Leave these empty to keep them private.</p>
+</div>
+<div class="grp"><div class="grp-h">What members can see</div>
+<div class="toggles">
+<label class="check"><input type="checkbox" id="p-name"><span>My real name <small>(<span id="p-realname"></span>)</small></span></label>
+<label class="check" id="p-biz-row"><input type="checkbox" id="p-biz"><span>My business name <small>(<span id="p-bizname"></span>)</small></span></label>
+<label class="check" id="p-site-row"><input type="checkbox" id="p-sitesh"><span>My website <small>(<span id="p-sitename"></span>)</small></span></label>
+<label class="check"><input type="checkbox" id="p-since"><span>When I joined <small id="p-since-note"></small></span></label>
+</div></div>
+<div class="pv" aria-live="polite"><small>Preview: what members see when they tap your username</small><div id="p-preview"></div></div>
+<button class="btn" id="p-save" type="button">Save profile</button>
+<div id="p-status"></div>
+<p class="fine">Your email is never shown. Only signed-up members can open profiles. A business name or website is shown as you typed it; it doesn&rsquo;t make you a seller here.</p></div>
+
+<div class="card acct" id="sec"><h3 class="acct-h"><span class="ico" aria-hidden="true">&#128274;</span>Sign-in and safety</h3>
+<div class="status on" id="sec-pk-status" role="status"><span class="light" aria-hidden="true"></span><div><b id="sec-pk-title">You sign in with your email</b><small id="sec-pk-state">On a new phone, tap Sign in and we'll email you a link.</small></div></div>
+<div id="sec-pk-list" class="devs" hidden></div>
+<button class="btn" type="button" id="sec-pk-add" hidden style="display:none"></button>
+<button class="linkbtn" type="button" id="sec-pk-more" hidden style="display:none"></button>
+<div id="sec-msg" aria-live="polite"></div>
+<div class="safe"><b>Signing in can&rsquo;t spend your credit.</b> When paying online with credit opens, every purchase will show you the item and exact amount first, and you approve it with a code we email you.</div>
+<details class="more"><summary>Devices signed in to your account</summary><div id="sec-devs" class="devs"></div>
+<button class="btn ghost" type="button" id="sec-out">Sign out all other devices</button></details>
+</div>
+<h2 id="add" tabindex="-1">Add funds</h2><p class="sub"><!-- addfunds-wording v1 -->Bank payments only, no cards. <span class="af-min">$5</span> minimum.</p>
+
+<div class="card"><h3><span class="num">1</span>Choose an amount</h3>
+<div class="af-rules" id="af-rules"><b>Minimum <span class="af-min">$5</span>, up to <span class="af-max">$500</span>.</b><br><b>Bank account only.</b> This checkout doesn't take credit or debit cards.</div>
+<div class="amts" id="amts"><button type="button" data-c="2500">$25</button><button type="button" data-c="5000">$50</button><button type="button" data-c="10000">$100</button><button type="button" data-c="20000">$200</button></div>
+<label>Or type another amount (<span class="af-min">$5</span> or more)<div class="money"><span>$</span><input id="amt" inputmode="decimal" placeholder="5.00"></div></label>
+<p class="af-err" id="af-err" hidden></p></div>
+
+<div class="card"><h3><span class="num">2</span>Your bank account</h3>
+<p class="lead">You'll sign in to your bank securely through Square. We never see your bank login.</p>
+<label>Name on the bank account<input id="holder" autocomplete="name"></label></div>
+
+<div class="card"><h3><span class="num">3</span>How store credit works <span class="draft">DRAFT</span></h3>
+<ul class="terms">
+<li>Credit can be used only for Magic Mouse Memories items, preorders and shipping, online or at markets.</li>
+<li>Funds show as "On the way" until your bank transfer clears, and can't be spent before then.</li>
+<li>If a preorder or shipping costs less than what was held, the difference goes back to your credit.</li>
+<li>You can ask for unused credit to be refunded to the bank account it came from.</li>
+<li>Store credit is not a bank account and earns no interest.</li></ul>
+<label class="check"><input type="checkbox" id="agree"> <span>I've read how store credit works and agree.</span></label></div>
+
+<div class="card"><h3>Review</h3>
+<div class="summary"><span>Amount</span><b id="sum-amt">Choose an amount</b><span>From</span><b>Your bank account (no cards)</b><span>Spendable</span><b>When the transfer clears</b></div>
+<button class="btn" id="pay" type="button" disabled>Connect bank and add funds</button>
+<p class="fine" id="pay-hint">Choose an amount, add the account name and agree to continue.</p>
+<div id="status"></div></div>
+
+<div class="card"><h3>Activity</h3><div id="activity"><small style="color:var(--muted)">Nothing yet.</small></div>
+<button class="btn ghost" id="refresh" type="button">Check for updates</button></div>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const q=new URLSearchParams(location.search);
+if(q.get('api')){localStorage.setItem('mmm-wallet-api',q.get('api').replace(/\/$/,''));history.replaceState(null,'',location.pathname)}
+const API=localStorage.getItem('mmm-wallet-api')||(location.hostname==='localhost'||location.hostname==='127.0.0.1'?'http://localhost:5005':(location.hostname.endsWith('.pythonanywhere.com')?location.origin:''));
+const TOK='mmm-wallet-token';
+let conf,ach,payments,cents=0;
+const money=c=>(c<0?'-':'')+'$'+(Math.abs(c)/100).toFixed(2);
+const show=(html,cls)=>{$('#status').innerHTML=html?`<div class="msg ${cls}">${html}</div>`:''};
+async function api(path,opt={}){const h={'Content-Type':'application/json'};const t=localStorage.getItem(TOK);if(t)h.Authorization='Bearer '+t;
+ const r=await fetch(API+path,{...opt,headers:h});let j={};try{j=await r.json()}catch(e){}if(r.status===401){localStorage.removeItem(TOK)}if(!r.ok)throw Object.assign(new Error(j.error||('Error '+r.status)),{data:j});return j}
+function render(w){$('#hello').textContent='Hi '+w.customer.name.split(' ')[0];$('#avail').textContent=money(w.availableCents);$('#pending').textContent=money(w.pendingCents);
+ const rows=[...w.topups.map(t=>({t:t.created,h:`<div><b>Bank top-up</b><small>${new Date(t.created*1000).toLocaleString()}</small></div><div style="text-align:right">${money(t.amount_cents)}<br><span class="pill p-${t.status}">${t.status==='COMPLETED'?'Added':t.status==='PENDING'?'On the way':t.status==='FAILED'?'Didn\'t go through':t.status==='HELD'?'Held for review':t.status}</span></div>`})),
+  ...w.history.filter(x=>x.kind!=='topup').map(x=>({t:x.created,h:`<div><b>${({spend:'Purchase',reversal:'Bank transfer returned',zelle:'Zelle payment received',square:'Square payment received'})[x.kind]||(x.delta_cents<0?'Taken off':'Funds added')}</b><small>${x.note||''}</small></div><div>${money(x.delta_cents)}</div>`}))].sort((a,b)=>b.t-a.t);
+ $('#activity').innerHTML=rows.length?rows.map(r=>`<div class="row">${r.h}</div>`).join(''):'<small style="color:var(--muted)">Nothing yet.</small>';window._w=w}
+async function load(){try{render(await api('/api/wallet'));$('#acct').hidden=false;$('#join').hidden=true}catch(e){$('#acct').hidden=true;$('#join').hidden=false;return}if(window.loadProfile)window.loadProfile();if(window.loadSecurity)window.loadSecurity()}
+window.reloadWallet=load;
+function ready(){cents=$('#amt').value?Math.round(parseFloat($('#amt').value)*100):cents;$('#pay').disabled=!(ach&&cents>=conf.minCents&&cents<=conf.maxCents&&$('#agree').checked&&$('#holder').value.trim())}
+$('#amts').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#amts button').forEach(x=>x.classList.toggle('on',x===b));cents=+b.dataset.c;$('#amt').value='';ready()};
+['#amt','#holder'].forEach(s=>$(s).oninput=()=>{if(s==='#amt')document.querySelectorAll('#amts button').forEach(x=>x.classList.remove('on'));ready()});$('#agree').onchange=ready;
+/* Sign-up is handled in form-focus.js (step-by-step checks, errors next to each field). */
+window.walletApi=api;
+$('#refresh').onclick=async()=>{const w=window._w;for(const t of (w?w.topups:[]).filter(t=>t.status==='PENDING'||t.status==='APPROVED'))await api(`/api/topups/${t.id}/refresh`,{method:'POST'}).catch(()=>{});load()};
+async function onToken(ev){const {tokenResult,error}=ev.detail;
+ if(error||!tokenResult||tokenResult.status!=='OK'){show('The bank connection was closed or failed. Nothing was charged.','bad');$('#pay').disabled=false;return}
+ show('Sending your bank transfer…','wait');
+ const key=crypto.randomUUID();
+ try{const r=await sendTopup(tokenResult.token,key);
+  render(r.wallet);show(r.topup.status==='COMPLETED'?money(r.topup.amount_cents)+' was added to your credit.':money(r.topup.amount_cents)+' is on the way. It becomes spendable once your bank transfer clears.',r.topup.status==='COMPLETED'?'ok':'wait');poll()}
+ catch(e){if(e.data&&e.data.code==='APPROVAL_NEEDED'){againWithApproval(tokenResult.token,key);return}show(e.message,'bad');if(e.data&&e.data.wallet)render(e.data.wallet)}
+ $('#pay').disabled=false}
+/* member-gate v1: adding money needs a fresh approval for this exact amount (5 minutes, once). no-faceid v1: by an emailed code only. */
+let topupApproval=null;
+async function apiKeep(path,body){/* like api(), but a failed approval check (401) must not sign the member out */
+ const h={'Content-Type':'application/json'},t=localStorage.getItem(TOK);if(t)h.Authorization='Bearer '+t;
+ const r=await fetch(API+path,{method:'POST',headers:h,body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw Object.assign(new Error(j.error||('Error '+r.status)),{data:j});return j}
+/* topup-email v1: confirm with a code emailed to the account's own address (no-faceid v1: the only way). */
+async function apiCall(path,body){/* pay-email v1: GET or POST that never signs the member out */
+ if(body!==undefined)return apiKeep(path,body);const h={},t=localStorage.getItem(TOK);if(t)h.Authorization='Bearer '+t;
+ const r=await fetch(API+path,{headers:h,cache:'no-store'});let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok)throw Object.assign(new Error(j.error||('Error '+r.status)),{data:j});return j}
+function byEmail(c,why){if(!window.MMMTopupEmail)throw new Error('Please close and reopen the app, then try again. Nothing was charged.');return MMMTopupEmail.approve(c,why,apiKeep)}
+async function approveTopup(c){
+ /* pay-email v1 + no-faceid v1: the email code is sent straight away (topup-email.js) */
+ if(window.MMMPayApprove)return MMMPayApprove.approve({itemId:'wallet-topup',cents:c,what:'Add '+money(c)+' to your wallet.',call:apiCall});
+ return byEmail(c,'')}
+function sendTopup(src,key){const a=topupApproval;topupApproval=null;return api('/api/topups',{method:'POST',body:JSON.stringify({sourceId:src,amountCents:pending_cents,idempotencyKey:key,termsVersion:conf.termsVersion,approval:a})})}
+function againWithApproval(src,key){show('Confirm with the code we email you to finish. Nothing has been charged yet.','wait');
+ const old=document.getElementById('mg-again');if(old)old.remove();
+ const b=document.createElement('button');b.type='button';b.className='btn';b.id='mg-again';b.textContent='Confirm and finish';$('#pay').after(b);
+ b.onclick=async()=>{b.disabled=true;try{topupApproval=await approveTopup(pending_cents);const r=await sendTopup(src,key);b.remove();render(r.wallet);show(money(r.topup.amount_cents)+' is on the way. It becomes spendable once your bank transfer clears.','wait');poll()}catch(e){b.disabled=false;show(e.message,'bad')}finally{$('#pay').disabled=false}}}
+let pending_cents=0,pollT;
+function poll(){clearTimeout(pollT);pollT=setTimeout(async()=>{await $('#refresh').onclick();if(window._w&&window._w.pendingCents>0)poll()},20000)}
+$('#pay').onclick=async()=>{pending_cents=cents;$('#pay').disabled=true;show('','');
+ try{topupApproval=await approveTopup(cents)}catch(e){show(e.message,'bad');$('#pay').disabled=false;return}
+ try{await ach.tokenize({intent:'CHARGE',accountHolderName:$('#holder').value.trim(),amount:(cents/100).toFixed(2),currency:'USD'})}catch(e){show('Could not open the bank connection: '+e.message,'bad');$('#pay').disabled=false}};
+(async()=>{if(!API){$('#noserver').hidden=false;return}
+ try{conf=await api('/api/config')}catch(e){$('#noserver').hidden=false;return}
+ await load();
+ if(conf.addFunds==='zelle'&&window.MMMZelle){MMMZelle.start(conf);if(window._w&&window._w.pendingCents>0)poll();return}/* zelle-addfunds v1: Square bank checkout stays in the code but is off */
+ if(conf.environment==='mock'||!conf.applicationId){show('Adding funds on this page isn\'t open yet, so this button is off. When it opens, it will take bank payments only, no cards, with a '+('$'+(conf.minCents/100).toFixed(conf.minCents%100?2:0))+' minimum. Payments we confirm show up in your balance above.','wait');return}
+ const s=document.createElement('script');s.src=conf.environment==='production'?'https://web.squarecdn.com/v1/square.js':'https://sandbox.web.squarecdn.com/v1/square.js';
+ s.onload=async()=>{try{payments=Square.payments(conf.applicationId,conf.locationId);ach=await payments.ach({redirectURI:location.origin+location.pathname,transactionId:crypto.randomUUID()});ach.addEventListener('ontokenization',onToken);ready()}catch(e){show('Square bank payments could not start: '+e.message,'bad')}};
+ document.head.appendChild(s);
+ if(window._w&&window._w.pendingCents>0)poll()})();
+</script>
+<script>
+// Review line: shows the amount picked and what's still missing. Display only; the checks above decide.
+(()=>{const q=s=>document.querySelector(s);
+function upd(){const on=q('#amts button.on'),t=q('#amt').value.trim();const c=t?Math.round(parseFloat(t)*100):on?+on.dataset.c:0;
+ q('#sum-amt').textContent=c>0?'$'+(c/100).toFixed(2):'Choose an amount';
+ const mn=(typeof conf!=='undefined'&&conf&&conf.minCents)||500,mx=(typeof conf!=='undefined'&&conf&&conf.maxCents)||50000,f=x=>'$'+(x/100).toFixed(x%100?2:0);
+ document.querySelectorAll('.af-min').forEach(e=>e.textContent=f(mn));document.querySelectorAll('.af-max').forEach(e=>e.textContent=f(mx));
+ const er=q('#af-err');if(er){const bad=c>0&&(c<mn||c>mx);er.hidden=!bad;er.textContent=bad?(c<mn?'The minimum is '+f(mn)+'. Please enter '+f(mn)+' or more.':'The most you can add at once is '+f(mx)+'.'):''}
+ const miss=[];if(!(c>0))miss.push('choose an amount');else if(c<mn)miss.push('enter at least '+f(mn));else if(c>mx)miss.push('enter '+f(mx)+' or less');if(!window.MMM_ZELLE&&!q('#holder').value.trim())miss.push('add the account name');if(!q('#agree').checked)miss.push('agree to the terms');
+ q('#pay-hint').textContent=miss.length?'To continue, '+miss.join(', ')+'.':(window.MMM_ZELLE?'Next, confirm with a code we email you. Then we show where to send your Zelle and your memo code.':'Next, Square opens your bank sign-in. Bank payments only, no cards.');}
+['input','change','click'].forEach(e=>document.addEventListener(e,()=>setTimeout(upd,0)));upd();})();
+</script>
+<script>
+// Username check on sign-up, and the community profile (username, about me, area, what to share).
+(()=>{const q=s=>document.querySelector(s);
+const API=localStorage.getItem('mmm-wallet-api')||(location.hostname==='localhost'||location.hostname==='127.0.0.1'?'http://localhost:5005':(location.hostname.endsWith('.pythonanywhere.com')?location.origin:''));
+const tok=()=>localStorage.getItem('mmm-wallet-token')||'';
+async function call(path,opt={}){const h={'Content-Type':'application/json'};if(tok())h.Authorization='Bearer '+tok();
+ const r=await fetch(API+path,{...opt,headers:h,cache:'no-store'});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error||('Error '+r.status)),{data:j});return j}
+const RE=/^[A-Za-z][A-Za-z0-9_.]{2,19}$/;
+function local(u){if(!u)return 'Pick a username';if(!RE.test(u))return 'Use 3 to 20 letters, numbers, _ or . and start with a letter';if(u.includes('..')||u.endsWith('.'))return "Can't end with a dot or have two dots in a row";return ''}
+function watch(input,hint,base,current){let t;input.addEventListener('input',()=>{clearTimeout(t);const u=input.value.trim().replace(/^@/,'');
+  if(current&&u.toLowerCase()===(current()||'').toLowerCase()){hint.className='hint';hint.textContent=base;return}
+  const bad=local(u);if(bad){hint.className='hint'+(u?' bad':'');hint.textContent=u?bad:base;return}
+  hint.className='hint';hint.textContent='Checking\u2026';
+  t=setTimeout(async()=>{try{const j=await call('/api/username-check?u='+encodeURIComponent(u));hint.className='hint '+(j.ok?'ok':'bad');hint.textContent=j.ok?'@'+u+' is available':j.error}catch(e){hint.className='hint';hint.textContent=base}},350)})}
+watch(q('#j-user'),q('#j-user-hint'),q('#j-user-hint').textContent);
+let prof=null;
+function txt(tag,cls,t){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t;return e}
+function preview(){const p=q('#p-preview');p.textContent='';const u=q('#p-user').value.trim().replace(/^@/,'')||(prof&&prof.username)||'';
+ p.appendChild(txt('b','',u?'@'+u:'(pick a username)'));
+ if(q('#p-name').checked&&prof)p.appendChild(txt('div','',prof.name));
+ const bz=q('#p-bizedit').value.trim();if(q('#p-biz').checked&&bz)p.appendChild(txt('div','',bz));
+ const ws=q('#p-site').value.trim();if(q('#p-sitesh').checked&&ws){const a=document.createElement('a');a.textContent='\uD83D\uDD17 '+siteHost(ws);a.className='pv-site';p.appendChild(a)}
+ const a=q('#p-area').value.trim();if(a&&!(prof&&prof.areaBlocked))p.appendChild(txt('div','','\uD83D\uDCCD '+a));
+ const b=q('#p-about').value.trim();if(b)p.appendChild(txt('div','',b));
+ if(q('#p-since').checked){const ms=prof&&(prof.memberSince||(prof.public&&prof.public.memberSince));if(ms)p.appendChild(txt('div','','Member since '+ms))}}
+function siteHost(v){v=(v||'').trim().replace(/^https?:\/\//i,'').replace(/^\/\//,'');v=v.split(/[\/?#]/)[0].replace(/:\d+$/,'').toLowerCase();return v.replace(/^www\./,'')}
+function sitesUi(){const bz=q('#p-bizedit').value.trim(),ws=q('#p-site').value.trim();q('#p-bizname').textContent=bz;q('#p-biz-row').hidden=!bz;q('#p-sitename').textContent=siteHost(ws);q('#p-site-row').hidden=!ws}
+function fill(p){prof=p;q('#p-user').value=p.username;q('#p-about').value=p.about;q('#p-area').value=p.area;q('#p-name').checked=p.shareName;q('#p-biz').checked=p.shareBusiness;q('#p-since').checked=p.shareSince;
+ q('#p-realname').textContent=p.name;q('#p-since-note').textContent=p.memberSince?'('+p.memberSince+')':'';q('#p-bizedit').value=p.businessName||'';q('#p-site').value=p.website||'';q('#p-sitesh').checked=!!p.shareWebsite;sitesUi();
+ {const ab=q('#p-area-blk');ab.textContent='';ab.hidden=!p.areaBlocked;if(p.areaBlocked){ab.appendChild(txt('b','','\uD83D\uDEA9 Your area is blocked and can\u2019t be shared. '));ab.appendChild(txt('span','','Reason: '+(p.areaBlockReason||'Inappropriate content')+'. Only you can see it here; other members never see it.'))}}
+ if(!p.username){q('#p-user-hint').className='hint bad';q('#p-user-hint').textContent='Pick a username so you can comment in the community.'}preview()}
+watch(q('#p-user'),q('#p-user-hint'),'Shown on your comments. 3 to 20 letters, numbers, _ or .',()=>prof&&prof.username);
+['#p-user','#p-about','#p-area','#p-bizedit','#p-site'].forEach(s=>q(s).addEventListener('input',()=>{sitesUi();preview()}));['#p-name','#p-biz','#p-sitesh','#p-since'].forEach(s=>q(s).addEventListener('change',preview));
+window.loadProfile=async()=>{try{fill((await call('/api/me/profile')).profile);if(location.hash==='#profile')setTimeout(()=>{q('#profile').scrollIntoView({block:'start'});q('#p-user').focus()},80)}catch(e){}};
+q('#p-save').onclick=async()=>{const st=q('#p-status'),u=q('#p-user').value.trim().replace(/^@/,'');const bad=local(u);
+ if(bad){st.innerHTML='';st.appendChild(txt('div','msg bad',bad));return}
+ q('#p-save').disabled=true;
+ try{const j=await call('/api/me/profile',{method:'PUT',body:JSON.stringify({username:u,about:q('#p-about').value,area:q('#p-area').value,businessName:q('#p-bizedit').value,website:q('#p-site').value,shareName:q('#p-name').checked,shareBusiness:q('#p-biz').checked,shareWebsite:q('#p-sitesh').checked,shareSince:q('#p-since').checked})});
+  fill(j.profile);q('#p-user-hint').className='hint';q('#p-user-hint').textContent='Shown on your comments. 3 to 20 letters, numbers, _ or .';st.innerHTML='';st.appendChild(txt('div','msg ok','Saved.'))}
+ catch(e){st.innerHTML='';st.appendChild(txt('div','msg bad',e.message))}
+ q('#p-save').disabled=false};
+})();
+</script><script src="shipping.js?v=3"></script><script src="signup-gate.js?v=2"></script><script src="form-focus.js?v=4"></script>
+<script src="shopper-signin.js?v=4"></script>
+<script src="push-client.js?v=1"></script><script src="member-setup.js?v=4"></script><script src="setup-badge.js?v=2"></script><!-- setup-badge v1 alerts-status v1 --><script src="custom-orders.js?v=3"></script><script src="orders.js?v=2"></script><!-- orders v1 --><script src="preorders.js?v=3"></script><!-- preorders v1 --><script src="market-pickup.js?v=2"></script><!-- market-pickup v1 -->
+<script src="bank-verify.js?v=2"></script>
+<script src="cats.js?v=3" defer></script><!-- cats v1 --><script src="cats-alive.js?v=7" defer></script><!-- cats-alive v2: peeks -->
+<script src="attention.js?v=1"></script><script src="account-nav.js?v=5"></script><script src="rewards.js?v=4"></script><!-- rewards v1 --><script src="member-invite.js?v=1"></script><!-- signup-gate v1 -->
+<link rel="stylesheet" href="peek-heads.css?v=2"><script src="peek-heads.js?v=5" defer></script><script src="bonus-award.js?v=4" defer></script><!-- cat-taps v1: peeking cats + Bonus award on the account page -->
+<script>/* checkout v1: open at Add funds when sent here from Buy now */(function(){if(location.hash!=='#add')return;var n=0;(function t(){var h=document.getElementById('add');if(h&&h.offsetParent){h.scrollIntoView({block:'start'});try{h.focus({preventScroll:true})}catch(e){}}else if(n++<60)setTimeout(t,250)})()})();</script>
+<script src="app-update.js?v=4" defer></script>
+<script src="topbar.js?v=5"></script><!-- topbar v1 -->
+<script src="refresh-fx.js?v=1" defer></script><!-- refresh-fx v1 -->
+<style>/* wallet-box v2: labelled Wallet, money on top, points under it. It never grows: a waiting reward is a bow on the
+   points box's corner and a small Claim pill by the greeting; new points are a red +N on the corner. */
+.hero .wb2-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.hero .wb2-t{font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#7759c4}.hero .wb2-r{display:flex;align-items:center;gap:8px;min-width:0}.hero .wb2-hi{font-weight:600;color:#6b6483;font-size:14px}
+.hero .wb2-cpill{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:4px 11px;background:linear-gradient(135deg,#7b5cff,#d63384);color:#fff;font:800 12.5px var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(214,51,132,.25)}.hero .wb2-cpill[hidden]{display:none}
+.hero .wb2-wrap{position:relative;margin-top:10px}.hero .wb2-wrap[hidden]{display:none}
+.hero .wb2-ptsbox{display:block;background:rgba(255,255,255,.72);border-radius:14px;padding:12px 14px;text-align:center;text-decoration:none;color:#3b2f6b}
+.hero .wb2-n{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:#4f3a9a;line-height:1.05}.hero .wb2-ptsbox small{display:block;color:#6b6483;font-size:14px;margin-top:2px}.hero .wb2-w{display:block;color:#7759c4;font-size:12px;margin-top:4px}
+.hero .wb2-dot{position:absolute;top:-9px;right:-9px;min-width:26px;height:26px;border:0;border-radius:999px;background:#e0245e;color:#fff;font:800 12px/26px var(--sans);padding:0 6px;box-shadow:0 0 0 2px #fff;cursor:pointer}.hero .wb2-dot[hidden]{display:none}
+.hero .wb2-dot.gift{background:#fff;color:#d63384;box-shadow:0 0 0 2px #d63384}
+</style>
+<script>/* wallet-box v2: fills the points box from /api/rewards and the reward bow from /api/bonus (reads only). The bow and
+   the Claim pill open the reward screen (My rewards); the claim itself is the member's own tap there. */
+(function(){
+var TK='mmm-wallet-token',SEEN='mmm-pts-seen';
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function get(p){var t=g(TK);if(!t)return Promise.resolve(null);return fetch(p,{headers:{Authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+function $(i){return document.getElementById(i)}
+function openRewards(){if(window.MMMBonus&&window.MMMBonus.open)window.MMMBonus.open();else location.hash='#rewards'}
+var last=null;
+function draw(rw,bn){
+  if(!rw||rw.points==null)return;var p=rw.points;$('wb2-wrap').hidden=false;
+  $('wb2-n').textContent=Number(p).toLocaleString();$('wb2-u').textContent=p===1?'point':'points';
+  var per=(rw.rules&&rw.rules.pointsPerDollar)||100;
+  $('wb2-w').textContent=rw.discountDollars>0?'Worth $'+rw.discountDollars+' off':(per-Math.max(p,0)%per)+' more to $1 off';
+  var seen=parseInt(g(SEEN),10);if(isNaN(seen)||p<seen||/rewards/.test(location.hash)){s(SEEN,String(p));seen=p}
+  var waiting=bn?(bn.waiting!=null?bn.waiting:bn.unseen)||0:0,dot=$('wb2-dot'),pill=$('wb2-claim');
+  pill.hidden=!waiting;pill.lastChild.textContent=waiting>1?'Claim ('+waiting+')':'Claim';
+  pill.setAttribute('aria-label',waiting>1?'Claim your '+waiting+' rewards':'Claim your reward');
+  if(waiting){dot.hidden=false;dot.className='wb2-dot gift';dot.textContent='\uD83C\uDF80';dot.setAttribute('aria-label','You have a reward to claim');dot.onclick=openRewards}
+  else if(p>seen){dot.hidden=false;dot.className='wb2-dot';dot.textContent='+'+(p-seen);dot.setAttribute('aria-label',(p-seen)+' new points');dot.onclick=function(){s(SEEN,String(p));dot.hidden=true;location.hash='#rewards'}}
+  else dot.hidden=true;
+}
+function load(){if(!g(TK))return;Promise.all([get('/api/rewards'),get('/api/bonus')]).then(function(r){last=r;draw(r[0],r[1])})}
+function go(){var pill=$('wb2-claim');if(!pill)return;pill.addEventListener('click',openRewards);load();
+  document.addEventListener('mmm:points',function(){setTimeout(function(){get('/api/rewards').then(function(rw){if(rw&&rw.points!=null)s(SEEN,String(rw.points));load()})},800)});
+  window.addEventListener('hashchange',function(){if(last)draw(last[0],last[1])});
+  window.addEventListener('pageshow',function(e){if(e.persisted)load()});
+  var n=0,iv=setInterval(function(){if(++n>6||!$('acct')||!$('acct').hidden){clearInterval(iv);if(!last||!last[0])load()}},1500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+</body></html>
+

@@ -1,0 +1,18 @@
+/* cats-nobox v2 (LIVE): no welcome box. Smaller cats sit open at the top of the page,
+   then "Welcome to" with "Magic Mouse Memories" under it in the brand title font and colors.
+   No box, card, frame, ring or border anywhere around the cats. Corner icon is NOT touched. */
+.welcome,.welcome.mc-alive{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+  padding:4px 4px 10px!important;overflow:visible!important}
+.welcome::before,.welcome::after{content:none!important;display:none!important}
+.welcome .mc-stars,.welcome #mc-stage,.welcome .mc-stage,.welcome .mc-snd,.welcome .cs-replay{display:none!important}
+.welcome .mmm-cats-open{display:block;width:min(58%,220px);margin:4px auto 0;line-height:0;pointer-events:none;
+  background:none;border:0;box-shadow:none}
+.welcome .mmm-cats-open img{width:100%!important;height:auto!important;display:block;margin:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+.welcome h2.mmm-wtitle{margin:6px 0 10px!important;line-height:1.05!important;text-align:center}
+.welcome h2.mmm-wtitle .w-to{display:block;font:700 19px/1.2 var(--round,ui-rounded,system-ui,sans-serif);color:#3b2f63;letter-spacing:.01em}
+.welcome h2.mmm-wtitle .w-brand{display:inline-block;margin-top:2px;font:600 clamp(30px,9.4vw,40px)/1.05 "MMM Title",ui-rounded,system-ui,sans-serif;
+  letter-spacing:.005em;color:#c22a86;
+  background:linear-gradient(100deg,#e8287f 0%,#c93aa8 45%,#8b3dfa 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 10px rgba(139,61,250,.18))}
