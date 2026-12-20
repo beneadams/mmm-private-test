@@ -11,6 +11,8 @@
   var B = document.body, D = document, main = D.getElementById('shop');
   if (!main) return;
   var WALLET = 'wallet-icons.html';
+  /* account pages slide in over Home when the panel is there (wallet-panel.js), else open as their own page */
+  function goW(tab) { if (window.MMMWalletPanel) window.MMMWalletPanel.open(tab); else location.href = WALLET + '#' + tab; }
   try { sessionStorage.setItem('mmm-home-page', 'home-icons.html'); } catch (e) {}
 
   function el(tag, a, kids) {
@@ -139,7 +141,7 @@
     shop('all');
     setTimeout(function () { var f = D.getElementById('fx-fav'); if (f && f.getAttribute('aria-pressed') !== 'true') f.click(); }, 200);
   }
-  function claim() { var c = $('#wn .wn-cpill') || $('#wn .wb2-dot.gift'); if (c) c.click(); else location.href = WALLET + '#rewards'; }
+  function claim() { var c = $('#wn .wn-cpill') || $('#wn .wb2-dot.gift'); if (c) c.click(); else goW('rewards'); }
 
   /* ---------- the icons ---------- */
   // key, emoji, label, colours, action
@@ -151,10 +153,10 @@
     ['regular', '\u2728', 'Ready to buy', '#9fe6c4,#2fa874', function () { shop('regular'); }],
     ['clearance', '\uD83D\uDC5A', 'Closet finds', '#ffd59a,#f08a3c', function () { shop('clearance'); }],
     ['fav', '\u2665\uFE0F', 'Favorites', '#ffb0c0,#e8476b', favorites],
-    ['wallet', '\uD83D\uDC5B', 'Wallet', '#c9b6ff,#6a4fd8', function () { location.href = WALLET + '#wallet'; }],
-    ['rewards', '\u2B50', 'Points & badges', '#ffe08a,#f2a900', function () { location.href = WALLET + '#rewards'; }],
-    ['orders', '\uD83D\uDCE6', 'My orders', '#c6d6ff,#6b84d6', function () { location.href = WALLET + '#orders'; }],
-    ['invite', '\uD83D\uDC8C', 'Invite a friend', '#ffc4e1,#c94f9b', function () { location.href = WALLET + '#rewards'; }],
+    ['wallet', '\uD83D\uDC5B', 'Wallet', '#c9b6ff,#6a4fd8', function () { goW('wallet'); }],
+    ['rewards', '\u2B50', 'Points & badges', '#ffe08a,#f2a900', function () { goW('rewards'); }],
+    ['orders', '\uD83D\uDCE6', 'My orders', '#c6d6ff,#6b84d6', function () { goW('orders'); }],
+    ['invite', '\uD83D\uDC8C', 'Invite a friend', '#ffc4e1,#c94f9b', function () { goW('rewards'); }],
     ['chat', '\uD83D\uDCAC', 'Tester chat', '#a6e7f0,#2a9bb5', function () { if (window.MMMTesterChat) window.MMMTesterChat.open(); }],
     ['custom', '\uD83E\uDDF5', 'Custom orders', '#f6b8ff,#b04fd1', function () { if (window.MMMCustomOrders) window.MMMCustomOrders.open('mine'); }],
     ['vote', '\uD83D\uDDF3\uFE0F', 'Vote', '#b8f0d8,#3bb38a', function () { panel('vote'); }],
@@ -163,7 +165,7 @@
     ['shows', '\uD83C\uDFAA', 'Shows & markets', '#c2b4ff,#8a5cf5', function () { if (window.MMMShows) window.MMMShows.open(); }],
     ['ideas', '\uD83D\uDCA1', 'Ideas & questions', '#fff0a0,#e8b81a', function () { panel('share'); }],
     ['makes', '\uD83C\uDFA8', 'What people make', '#ffc0f0,#d65cc0', function () { panel('showcase'); }],
-    ['profile', '\uD83D\uDE42', 'Profile', '#d5c8f5,#8a76c9', function () { location.href = WALLET + '#profile'; }],
+    ['profile', '\uD83D\uDE42', 'Profile', '#d5c8f5,#8a76c9', function () { goW('profile'); }],
     ['help', '\u2753', 'How it works', '#cfe0ff,#7c93d8', function () { openPage('help'); }],
     ['about', '\uD83C\uDFE0', 'About us', '#f9d0e3,#c86f9b', function () { panel('about'); }]
   ];
@@ -231,8 +233,8 @@
       else if (k === 'requests') go = function () { if (window.MMMCustomOrders) window.MMMCustomOrders.open('mine'); };
       else if (k === 'ideas' || k === 'answers') go = function () { panel('share'); };
       else if (k === 'preorders') go = function () { shop('preorder'); };
-      else if (k === 'orders') go = function () { location.href = WALLET + '#orders'; };
-      else if (k === 'money') go = function () { location.href = WALLET + '#wallet'; };
+      else if (k === 'orders') go = function () { goW('orders'); };
+      else if (k === 'money') go = function () { goW('wallet'); };
       else go = function () { if (it.href) location.href = it.href; };
       var ic = { news: '\uD83D\uDCF0', requests: '\uD83E\uDDF5', ideas: '\uD83D\uDCA1', answers: '\uD83D\uDCA1', preorders: '\uD83D\uDCC5', orders: '\uD83D\uDCE6', money: '\uD83D\uDC5B' }[k] || '\uD83D\uDD14';
       attnItems.push({ ic: ic, text: String(it.text || '').replace(/^News: /, 'New post: '), go: go });
@@ -296,7 +298,7 @@
   D.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('#cm-home, #cm-wallet');
     if (!t) return;
-    if (t.id === 'cm-wallet') { e.preventDefault(); e.stopImmediatePropagation(); location.href = WALLET + '#wallet'; return; }
+    if (t.id === 'cm-wallet') { e.preventDefault(); e.stopImmediatePropagation(); goW('wallet'); return; }
     fromHome = false; shopFromHome = false;
     setTimeout(function () {
       if (cur) { closePage(); try { history.replaceState({ pg: 'home' }, '', location.pathname + location.search); } catch (x) {} }
