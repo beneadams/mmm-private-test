@@ -76,22 +76,31 @@
       if (i) Array.prototype.forEach.call(i.querySelectorAll('details'), function (d) { d.open = true; });
     } }
   };
+  /* icon-slide v1 (TEST COPY): New items, News and How it works slide in over Home like Wallet does,
+     instead of swapping the Home page out. */
+  var slideT = 0;
   function showPage(name) {
     var P = PAGES[name]; if (!P) return;
-    if (cur) restore();
+    clearTimeout(slideT);
+    if (cur || moved.length) restore();
     cur = name;
     $('#hi-ptitle').textContent = P.title;
     P.fill();
+    var was = page.classList.contains('hi-on-slide');
     page.hidden = false; B.classList.add('hi-in-page'); B.setAttribute('data-hi-page', name);
-    window.scrollTo(0, 0);
+    page.scrollTop = 0;
+    if (!was) { void page.offsetWidth; requestAnimationFrame(function () { page.classList.add('hi-on-slide'); }); }
     setTitle(P.title);
     setTimeout(function () { try { $('#hi-back').focus({ preventScroll: true }); } catch (e) {} }, 30);
   }
   function closePage() {
     if (!cur) return;
-    restore(); cur = null;
-    page.hidden = true; B.classList.remove('hi-in-page'); B.removeAttribute('data-hi-page');
-    setTitle(null); window.scrollTo(0, 0); paint();
+    cur = null;
+    page.classList.remove('hi-on-slide'); B.classList.remove('hi-in-page'); B.removeAttribute('data-hi-page');
+    setTitle(null); paint();
+    clearTimeout(slideT);
+    // let it slide away first, then put the shop's parts back where they live
+    slideT = setTimeout(function () { if (cur) return; restore(); page.hidden = true; paint(); }, 300);
   }
   function openPage(name) {
     history.pushState({ pg: 'home', hi: name }, '', '#app-' + name);
@@ -117,6 +126,9 @@
     if (!shopFromHome) return;
     var s = $('#pg-back span'); if (s && s.textContent !== 'Home') s.textContent = 'Home';
     var t = $('#tb-back .tb-bt'); if (t && t.textContent !== 'Home') t.textContent = 'Home';
+    // icon-slide v1: the Shop page opened from its icon gets a "‹ Home" button too (it had no way back but the Menu)
+    var tb = $('#tb-back');
+    if (tb && tb.hidden && B.getAttribute('data-pg') === 'shop') { tb.hidden = false; tb.setAttribute('aria-label', 'Back to Home'); }
   }
   function homeBack() {
     // Shop and item pages opened from an icon: their Back button says Home and comes straight back here.
@@ -128,9 +140,28 @@
     if (!window.MMMCommunity) return;
     window.MMMCommunity.open(view);
     fromHome = true;
+    // icon-slide v1: the phone's Back button slides it away, like Wallet
+    try { history.pushState({ pg: 'home', cmv: view }, '', location.href); } catch (e) {}
+    watchPanel();
     setTimeout(function () { var b = $('#cm-panel .cm-back'); if (b) { b.textContent = '\u2039 Home'; b.setAttribute('aria-label', 'Back to Home'); } }, 0);
   }
-  var fromHome = false;
+  var fromHome = false, cmWatch = null;
+  function cmOpen() { var p = $('#cm-panel'); return !!(p && !p.hidden && p.classList.contains('on')); }
+  function watchPanel() {
+    var p = $('#cm-panel'); if (!p || cmWatch) return;
+    var seen = false;
+    cmWatch = new MutationObserver(function () {
+      if (cmOpen()) { seen = true; return; }
+      if (!seen) return;
+      seen = false;
+      if (history.state && history.state.cmv) history.back();
+    });
+    cmWatch.observe(p, { attributes: true, attributeFilter: ['class', 'hidden'] });
+  }
+  window.addEventListener('popstate', function (e) {
+    var s = e.state || {};
+    if (!s.cmv && fromHome && cmOpen()) { fromHome = false; var x = $('#cm-panel .cm-x'); if (x) x.click(); }
+  });
   // The panel's Back button goes to Home (not the Menu) when the page was opened from an icon.
   D.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#cm-panel .cm-back');

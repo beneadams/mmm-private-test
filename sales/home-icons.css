@@ -1,8 +1,15 @@
 /* home-icons v1 (PREVIEW ONLY) */
 #hi,#hi-page{display:none}
 body.hi-on[data-pg=home] #hi{display:block}
-body.hi-on.hi-in-page[data-pg=home] #hi{display:none}
-body.hi-on.hi-in-page[data-pg=home] #hi-page:not([hidden]){display:block}
+/* icon-slide v1 (TEST COPY): an icon's own page (New items, News, How it works) slides in over Home like Wallet */
+body.hi-on[data-pg=home] #hi-page:not([hidden]){display:block}
+#hi-page{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg,#fbf7fd);
+  padding:0 0 calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  box-shadow:-12px 0 40px rgba(43,32,110,.22)}
+#hi-page.hi-on-slide{transform:none}
+#hi-page .hi-pbody{max-width:680px;margin:0 auto;padding:0 16px}
+body.hi-in-page{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#hi-page{transition:none}}
 /* On the icon Home the long page is put away: each part lives on its own page now. */
 body.hi-on[data-pg=home] #shop > #wn,body.hi-on[data-pg=home] #shop > #browse,body.hi-on[data-pg=home] #shop > #pg-info,
 body.hi-on[data-pg=home] #tc-card,body.hi-on[data-pg=home]:not(.hi-in-page) > footer{display:none!important}
@@ -44,7 +51,8 @@ body.hi-on[data-pg=home] #hi-page #wn{display:block!important}
 @media (max-height:700px){#hi .hi-grid{gap:7px 4px}#hi .hi-attn{margin-bottom:12px}#hi .hi-hello{margin-bottom:8px}#hi .hi-attn-btn{padding:10px 12px}#hi .hi-lbl{min-height:26px;font-size:11px}}
 
 #hi-page{color:#3b2f63}
-#hi-page .hi-pbar{display:flex;align-items:center;gap:10px;margin:2px 0 14px}
+#hi-page .hi-pbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 0 14px;min-height:58px;padding:calc(8px + env(safe-area-inset-top)) 46px 8px 12px;box-sizing:border-box;
+  background:linear-gradient(120deg,#fdf3f9,#f3ecfd);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#d86bb0,#f0b03c) 1}
 #hi-page .hi-back{display:inline-flex;align-items:center;gap:4px;border:1px solid #d8cbf2;border-radius:999px;padding:8px 14px 8px 10px;background:linear-gradient(135deg,#fff,#f6effd);color:#4f3a9a;font:800 14px var(--sans,system-ui);cursor:pointer}
 #hi-page .hi-back span{font-size:20px;line-height:1;margin-top:-2px}
 #hi-page h2{margin:0;font-size:20px;color:#3b2f63}

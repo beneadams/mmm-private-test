@@ -6,7 +6,7 @@ button{margin-top:14px;font-size:17px;font-weight:600;width:100%;padding:12px;bo
 <body><form class="c" id="f"><h1>MMM private test</h1><p>For Ben and Paz only. Enter the passcode to open the test copy. Test data only: nothing here is sent or paid.</p>
 <input id="pg-pass" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Passcode" autofocus><button id="pg-go" type="submit">Open</button><div id="pg-err" hidden>That passcode isn't right.</div></form>
 <script>
-var H="77189b778ea5447ef39e6262d56afd79dc0a1f81cbe1573a3540b9256d1c951c";
+var H="123c857f309b74187d3de4000457c442737386789aab4c8b4477babf8cb79f47";
 async function h(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mmm-private:"+s.toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function go(){try{localStorage.setItem('mmm-wallet-api','https://api.mmm-test.invalid');localStorage.setItem('mmm_intro_seen','1');localStorage.setItem('mmm_splash_seen','1');localStorage.setItem('mmm-setup-done','1');localStorage.setItem('mmm-setup-alerts','1');localStorage.setItem('mmm-wallet-token','vxtmbu4zoAT-4SKDbqa-fFyzreZ5CdehV04Epa20bTw');}catch(e){}location.replace("sales/home-icons.html")}
 try{if(localStorage.getItem("mmm-private-ok")===H)go()}catch(e){}
