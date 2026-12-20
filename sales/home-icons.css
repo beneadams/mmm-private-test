@@ -61,3 +61,23 @@ body.hi-on[data-pg=home]:not(.hi-in-page){padding-bottom:0!important}
 body.hi-on[data-pg=home]:not(.hi-in-page) #shop{padding-bottom:6px!important}
 /* pages opened from an icon sit above the top bar, so their Home button can be tapped */
 body.hi-on .cm-scrim{z-index:61}body.hi-on #cm-panel{z-index:62}
+
+
+/* titled-buttons v2 (TEST COPY): bigger Home buttons, 3 across, each with its title right under it.
+   No boxes or hard shadows, so they sit on the page instead of looking like little separate windows:
+   soft round icons in a lighter shade of their colour, titles in the page's own text colour.
+   Same 21 buttons, same taps, same red counts. The page scrolls a little. */
+#hi .hi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;padding:4px 0 10px;max-width:none;margin:0}
+#hi .hi-app{position:relative;justify-content:flex-start;gap:8px;padding:6px 4px 4px;border-radius:20px;background:none;border:0;box-shadow:none;transition:background .12s}
+#hi .hi-app:active{background:rgba(164,138,216,.14)}
+#hi .hi-app:focus-visible{outline:3px solid #a48ad8;outline-offset:1px}
+#hi .hi-ic{width:68px;height:68px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(91,60,160,.08)}
+#hi .hi-ic::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none}
+#hi .hi-ic > span:first-child{position:relative;z-index:1;font-size:34px;filter:none}
+#hi .hi-app:active .hi-ic{transform:scale(.94)}
+#hi .hi-lbl{font:800 14px/1.2 var(--sans,system-ui);max-width:100%;min-height:34px;color:#3b2f63;padding:0 2px;overflow-wrap:break-word}
+#hi .hi-tag{z-index:2;top:-4px;right:-6px;min-width:24px;height:24px;font-size:12.5px;line-height:24px;box-shadow:0 0 0 2px var(--bg,#fbf7fd)}
+#hi .hi-tag.word{font-size:11px}
+@media (max-width:380px){#hi .hi-grid{gap:8px 6px}#hi .hi-ic{width:62px;height:62px}#hi .hi-ic > span:first-child{font-size:31px}#hi .hi-lbl{font-size:13.5px}}
+@media (min-width:560px){#hi .hi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px;max-width:720px;margin:0 auto}}
+@media (min-width:900px){#hi .hi-grid{grid-template-columns:repeat(6,minmax(0,1fr));max-width:980px}}
