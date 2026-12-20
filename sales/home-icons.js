@@ -39,6 +39,7 @@
     if (!attnItems.length) return;
     var open = attnList.hidden;
     attnList.hidden = !open; attnBtn.setAttribute('aria-expanded', String(open)); attn.classList.toggle('open', open);
+    var al = attnBtn.getAttribute('aria-label') || ''; attnBtn.setAttribute('aria-label', al.replace(/Tap to (open|close)$/, 'Tap to ' + (open ? 'close' : 'open')));
   });
   var grid = el('div', { class: 'hi-grid', id: 'hi-grid', role: 'list' });
   home.appendChild(hello); home.appendChild(attn); home.appendChild(grid);
@@ -173,28 +174,40 @@
     setTimeout(function () { var f = D.getElementById('fx-fav'); if (f && f.getAttribute('aria-pressed') !== 'true') f.click(); }, 200);
   }
   function claim() { var c = $('#wn .wn-cpill') || $('#wn .wb2-dot.gift'); if (c) c.click(); else goW('rewards'); }
+  /* attention-clear v1 (TEST COPY): opening something from Home marks it looked at, so it leaves "Needs your attention"
+     and its badge goes away. The posts stay in their own sections (News, Preorders, ...). Groups the page itself marks
+     (orders, custom-order replies) are read again a moment later. Only the top alert box and the badges change. */
+  var looked = {};
+  function lookedAt(icon) { looked[icon] = curTag[icon] || 0; }
+  function clear(keys, icon) {
+    if (icon) { lookedAt(icon); soon(); }
+    var A = window.MMMAttn; if (!A) return;
+    if (keys && keys.length) A.seen(keys);
+    setTimeout(function () { A.load(); }, 1500);
+    setTimeout(function () { A.load(); }, 4500);
+  }
 
   /* ---------- the icons ---------- */
   // key, emoji, label, colours, action
   var ICONS = [
-    ['new', '\uD83C\uDD95', 'New items', '#ff8fc1,#d63384', function () { openPage('new'); }],
+    ['new', '\uD83C\uDD95', 'New items', '#ff8fc1,#d63384', function () { openPage('new'); lookedAt('new'); }],
     ['news', '\uD83D\uDCF0', 'News', '#b79cff,#7b5cff', function () { openPage('news'); }],
-    ['shop', '\uD83D\uDECD\uFE0F', 'Shop', '#ffb3d1,#e0609f', function () { shop(''); }],
-    ['preorder', '\uD83D\uDCC5', 'Preorders', '#a8c8ff,#5a7cf0', function () { shop('preorder'); }],
-    ['regular', '\u2728', 'Ready to buy', '#9fe6c4,#2fa874', function () { shop('regular'); }],
-    ['clearance', '\uD83D\uDC5A', 'Closet finds', '#ffd59a,#f08a3c', function () { shop('clearance'); }],
+    ['shop', '\uD83D\uDECD\uFE0F', 'Shop', '#ffb3d1,#e0609f', function () { shop(''); lookedAt('shop'); }],
+    ['preorder', '\uD83D\uDCC5', 'Preorders', '#a8c8ff,#5a7cf0', function () { shop('preorder'); clear(['preorders'], 'preorder'); }],
+    ['regular', '\u2728', 'Ready to buy', '#9fe6c4,#2fa874', function () { shop('regular'); lookedAt('regular'); }],
+    ['clearance', '\uD83D\uDC5A', 'Closet finds', '#ffd59a,#f08a3c', function () { shop('clearance'); lookedAt('clearance'); }],
     ['fav', '\u2665\uFE0F', 'Favorites', '#ffb0c0,#e8476b', favorites],
-    ['wallet', '\uD83D\uDC5B', 'Wallet', '#c9b6ff,#6a4fd8', function () { goW('wallet'); }],
+    ['wallet', '\uD83D\uDC5B', 'Wallet', '#c9b6ff,#6a4fd8', function () { goW('wallet'); clear(['money']); }],
     ['rewards', '\u2B50', 'Points & badges', '#ffe08a,#f2a900', function () { goW('rewards'); }],
-    ['orders', '\uD83D\uDCE6', 'My orders', '#c6d6ff,#6b84d6', function () { goW('orders'); }],
+    ['orders', '\uD83D\uDCE6', 'My orders', '#c6d6ff,#6b84d6', function () { goW('orders'); clear([]); }],
     ['invite', '\uD83D\uDC8C', 'Invite a friend', '#ffc4e1,#c94f9b', function () { goW('rewards'); }],
     ['chat', '\uD83D\uDCAC', 'Tester chat', '#a6e7f0,#2a9bb5', function () { if (window.MMMTesterChat) window.MMMTesterChat.open(); }],
-    ['custom', '\uD83E\uDDF5', 'Custom orders', '#f6b8ff,#b04fd1', function () { if (window.MMMCustomOrders) window.MMMCustomOrders.open('mine'); }],
+    ['custom', '\uD83E\uDDF5', 'Custom orders', '#f6b8ff,#b04fd1', function () { if (window.MMMCustomOrders) window.MMMCustomOrders.open('mine'); clear([]); }],
     ['vote', '\uD83D\uDDF3\uFE0F', 'Vote', '#b8f0d8,#3bb38a', function () { panel('vote'); }],
     ['coming', '\uD83C\uDF1F', 'Coming up', '#ffd3a8,#ef7f52', function () { panel('coming'); }],
     ['give', '\uD83C\uDF81', 'Giveaways', '#ffb8c8,#e5506f', function () { if (window.MMMGiveaways) window.MMMGiveaways.open(); }],
     ['shows', '\uD83C\uDFAA', 'Shows & markets', '#c2b4ff,#8a5cf5', function () { if (window.MMMShows) window.MMMShows.open(); }],
-    ['ideas', '\uD83D\uDCA1', 'Ideas & questions', '#fff0a0,#e8b81a', function () { panel('share'); }],
+    ['ideas', '\uD83D\uDCA1', 'Ideas & questions', '#fff0a0,#e8b81a', function () { panel('share'); clear(['ideas', 'answers']); }],
     ['makes', '\uD83C\uDFA8', 'What people make', '#ffc0f0,#d65cc0', function () { panel('showcase'); }],
     ['profile', '\uD83D\uDE42', 'Profile', '#d5c8f5,#8a76c9', function () { goW('profile'); }],
     ['help', '\u2753', 'How it works', '#cfe0ff,#7c93d8', function () { openPage('help'); }],
@@ -211,22 +224,29 @@
 
   /* ---------- what is new, read from the shop's own data ---------- */
   function num(t) { var m = String(t || '').match(/\d+/); return m ? +m[0] : 0; }
+  var curTag = {};
   function tag(key, val, label) {
     var b = btns[key]; if (!b) return;
-    var t = b.querySelector('.hi-tag');
-    if (!val) { if (t) t.remove(); b.setAttribute('aria-label', b.querySelector('.hi-lbl').textContent); return; }
+    curTag[key] = val;
+    // attention-clear v1: a count already looked at this visit stays hidden until something newer comes in
+    if (typeof val === 'number' && looked[key] != null) { if (val > (typeof looked[key] === 'number' ? looked[key] : 0)) delete looked[key]; else val = 0; }
+    var t = b.querySelector('.hi-tag'), base = b.querySelector('.hi-lbl').textContent;
+    if (!val) { if (t) t.remove(); if (b.getAttribute('aria-label') !== base) b.setAttribute('aria-label', base); return; }
+    var txt = typeof val === 'string' ? val : (val > 99 ? '99+' : String(val)), cls = 'hi-tag' + (typeof val === 'string' ? ' word' : '');
+    var aria = base + ', ' + (label || (typeof val === 'string' ? val : val + ' new'));
+    if (t && t.textContent === txt && t.className === cls && b.getAttribute('aria-label') === aria) return; // unchanged: no DOM write
     if (!t) { t = el('span', { class: 'hi-tag', 'aria-hidden': 'true' }); b.querySelector('.hi-ic').appendChild(t); }
-    var txt = typeof val === 'string' ? val : (val > 99 ? '99+' : String(val));
-    t.textContent = txt; t.className = 'hi-tag' + (typeof val === 'string' ? ' word' : '');
-    b.setAttribute('aria-label', b.querySelector('.hi-lbl').textContent + ', ' + (label || (typeof val === 'string' ? val : val + ' new')));
+    if (t.textContent !== txt) t.textContent = txt;
+    if (t.className !== cls) t.className = cls;
+    b.setAttribute('aria-label', aria);
   }
-  var attnItems = [];
+  var attnItems = [], attnSig = null;
   function paint() {
     var wn = D.getElementById('wn'), st = window.MMMAttn ? window.MMMAttn.state() : { counts: {}, items: [] };
     var c = st.counts || {};
     // greeting
     var h = wn && $('.wn-hi h2', wn);
-    if (h && h.textContent && !/^Welcome back$/.test(h.textContent)) $('#hi-name').textContent = h.textContent.replace('Welcome back, ', 'Hi, ') + '!';
+    if (h && h.textContent && !/^Welcome back$/.test(h.textContent)) { var nm = h.textContent.replace('Welcome back, ', 'Hi, ') + '!', ne = $('#hi-name'); if (ne.textContent !== nm) ne.textContent = nm; }
     // counts from the members' board
     var nNew = wn ? num((($('h3 .wn-ct', wn) || {}).textContent)) : 0;
     tag('new', nNew, nNew + ' new items');
@@ -252,7 +272,7 @@
     tag('give', feats['Giveaways'] ? 'New' : 0);
     // tester chat: only for testers (the chat card exists), with its unread count
     var tc = D.getElementById('tc-card');
-    btns.chat.hidden = !tc;
+    if (btns.chat.hidden !== !tc) btns.chat.hidden = !tc;
     if (tc) tag('chat', num((tc.querySelector('.tc-n, .tc-ct, em, i') || {}).textContent));
 
     // Needs your attention
@@ -261,17 +281,21 @@
     (st.items || []).forEach(function (it) {
       var k = it.key, go;
       if (k === 'news') go = function () { openPage('news'); setTimeout(function () { var id = String(it.id || '').split(':')[1], n = id && D.getElementById('item-' + id); if (n) n.scrollIntoView({ block: 'start' }); }, 120); };
-      else if (k === 'requests') go = function () { if (window.MMMCustomOrders) window.MMMCustomOrders.open('mine'); };
-      else if (k === 'ideas' || k === 'answers') go = function () { panel('share'); };
-      else if (k === 'preorders') go = function () { shop('preorder'); };
-      else if (k === 'orders') go = function () { goW('orders'); };
-      else if (k === 'money') go = function () { goW('wallet'); };
-      else go = function () { if (it.href) location.href = it.href; };
+      else if (k === 'requests') go = function () { if (window.MMMCustomOrders) window.MMMCustomOrders.open('mine'); clear([]); };
+      else if (k === 'ideas' || k === 'answers') go = function () { panel('share'); clear(['ideas', 'answers']); };
+      else if (k === 'preorders') go = function () { shop('preorder'); clear(['preorders'], 'preorder'); };
+      else if (k === 'orders') go = function () { goW('orders'); clear([]); };
+      else if (k === 'money') go = function () { goW('wallet'); clear(['money']); };
+      else go = function () { clear([k]); if (it.href) location.href = it.href; };
       var ic = { news: '\uD83D\uDCF0', requests: '\uD83E\uDDF5', ideas: '\uD83D\uDCA1', answers: '\uD83D\uDCA1', preorders: '\uD83D\uDCC5', orders: '\uD83D\uDCE6', money: '\uD83D\uDC5B' }[k] || '\uD83D\uDD14';
       attnItems.push({ ic: ic, text: String(it.text || '').replace(/^News: /, 'New post: '), go: go });
     });
     if (tc && num((tc.querySelector('.tc-n, .tc-ct, em, i') || {}).textContent)) attnItems.push({ ic: '\uD83D\uDCAC', text: 'New reply in Tester chat', go: function () { window.MMMTesterChat && window.MMMTesterChat.open(); } });
     var n = attnItems.length;
+    // attention-clear v1: redraw the box only when what it lists changed, so nothing on the page blinks
+    var sig = n + '|' + attnItems.map(function (a) { return a.ic + a.text; }).join('|');
+    if (sig === attnSig) return;
+    attnSig = sig;
     attnBtn.textContent = '';
     attnBtn.appendChild(el('span', { class: 'hi-bell', 'aria-hidden': 'true', text: n ? '\uD83D\uDD14' : '\u2705' }));
     attnBtn.appendChild(el('span', { class: 'hi-attn-tx' }, [el('b', { text: n ? 'Needs your attention' : 'You\u2019re all caught up' }), el('small', { text: n ? 'Tap to see ' + (n === 1 ? 'it' : 'them') : 'Nothing needs you right now' })]));

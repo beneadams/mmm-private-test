@@ -5,6 +5,19 @@
   try{localStorage.setItem('mmm-wallet-api','https://api.mmm-test.invalid')}catch(e){}
   try{Object.defineProperty(Navigator.prototype,'standalone',{get:function(){return true},configurable:true})}catch(e){}
   try{if(navigator.serviceWorker)navigator.serviceWorker.register=function(){return Promise.reject(new Error('test copy'))}}catch(e){}try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(l){l.forEach(function(r){if(r.scope.indexOf('/mmm-private-test/')>=0)r.unregister()})});if(window.caches&&caches.keys)caches.keys().then(function(k){k.forEach(function(n){if(/^mmm-sales-/.test(n))caches.delete(n)})})}catch(e){}/* no-old-copy v1: drop any helper or saved copy an older test version left on the phone */
+  /* attention-seen v1 (TEST COPY): "seen" marks work like the real shop's for this app session. Opening News, Preorders, an order
+     and so on clears that group from "Needs your attention" and its badges; the posts themselves stay in their sections.
+     Kept in sessionStorage, so closing the app brings the pretend alerts back for the next test. */
+  var SK='mmm-test-attn-seen',MK=['requests','answers','ideas','money','news','preorders'];
+  function seenK(){try{var a=JSON.parse(sessionStorage.getItem(SK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+  function markK(ks){var s=seenK(),at=Math.floor(Date.now()/1000),t={};try{t=JSON.parse(sessionStorage.getItem(SK+'-at')||'{}')||{}}catch(e){}ks.forEach(function(k){if(s.indexOf(k)<0){s.push(k);t[k]=at}});try{sessionStorage.setItem(SK,JSON.stringify(s));sessionStorage.setItem(SK+'-at',JSON.stringify(t))}catch(e){}return s}
+  function attn(){var d=JSON.parse(REC['/api/me/attention'][1]),s=seenK();
+    d.items=(d.items||[]).filter(function(i){return s.indexOf(i.key)<0});var c={};for(var k in (d.counts||{}))c[k]=0;
+    c.requests=s.indexOf('requests')<0?((d.counts||{}).requests||0):0;d.items.forEach(function(i){if(i.key!=='requests')c[i.key]=(c[i.key]||0)+1});
+    d.counts=c;d.total=0;for(k in c)d.total+=c[k];d.signedIn=true;return d}
+  function seenList(){var d=JSON.parse(REC['/api/me/attention'][1]),s=seenK(),t={},gone=[];try{t=JSON.parse(sessionStorage.getItem(SK+'-at')||'{}')||{}}catch(e){}try{gone=JSON.parse(sessionStorage.getItem(SK+'-gone')||'[]')}catch(e){}
+    return (d.items||[]).filter(function(i){return s.indexOf(i.key)>=0&&gone.indexOf(i.id)<0}).map(function(i){return{id:i.id,key:i.key,text:i.text,href:i.href,at:t[i.key]||null}})}
+  function body(init){try{return JSON.parse((init&&init.body)||'{}')||{}}catch(e){return{}}}
   var of=window.fetch.bind(window);
   function J(o,st){return new Response(typeof o==='string'?o:JSON.stringify(o),{status:st||200,headers:{'Content-Type':'application/json'}})}
   window.fetch=function(input,init){
@@ -13,6 +26,11 @@
     if(u.hostname!=='api.mmm-test.invalid'&&i<0)return of(input,init);
     var path=i>=0?u.pathname.slice(i):u.pathname;
     var meth=String((init&&init.method)||(typeof input!=='string'&&input&&input.method)||'GET').toUpperCase();
+    if(meth==='POST'&&path==='/api/me/attention/seen'){var ks=(body(init).keys||[]).filter(function(k){return MK.indexOf(k)>=0});markK(ks);return Promise.resolve(J({ok:true,marked:ks}))}
+    if(meth==='POST'&&path==='/api/orders/mine/seen'){markK(['orders']);return Promise.resolve(J({ok:true}))}
+    if(meth==='POST'&&path==='/api/me/updates/delete'){var b=body(init),g=[];try{g=JSON.parse(sessionStorage.getItem(SK+'-gone')||'[]')}catch(e){}(b.all?seenList().map(function(i){return i.id}):(b.ids||[])).forEach(function(x){if(g.indexOf(x)<0)g.push(x)});try{sessionStorage.setItem(SK+'-gone',JSON.stringify(g))}catch(e){}return Promise.resolve(J({ok:true,items:seenList()}))}
+    if(path==='/api/me/attention')return Promise.resolve(J(attn()));
+    if(path==='/api/me/updates/seen')return Promise.resolve(J({items:seenList()}));
     if(meth!=='GET'&&meth!=='HEAD')return Promise.resolve(J({error:'This is a test copy, so nothing was sent.',code:'PREVIEW'},403));
     var r=REC[path+u.search]||REC[path];
     if(r)return Promise.resolve(J(r[1],r[0]));

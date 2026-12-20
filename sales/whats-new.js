@@ -364,6 +364,20 @@
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden && isMember()) load(); });
   window.addEventListener('storage', function (e) { if (e.key === TOK) load(); });
+  /* reward-check v1 (TEST COPY): each time the alerts are checked (every 90 seconds while the app is open, and when it is
+     opened again) also check for a reward waiting to be claimed. Only when that number changes is the board redrawn,
+     so a new reward shows up on Home ("You have a reward to claim", the bow on Points & badges) without reopening. */
+  var rwBusy = false;
+  window.addEventListener('mmm-attention', function () {
+    if (rwBusy || preview || !lastBoard || !isMember() || document.hidden) return;
+    rwBusy = true;
+    get('/api/bonus', true).then(function (j) {
+      rwBusy = false;
+      if (!j || !lastBoard) return;
+      var left = j.unseen || 0;
+      if (left !== (lastBoard.unclaimed || 0)) { lastBoard.unclaimed = left; lastBoard.awards = j.awards || lastBoard.awards; drawBoard(lastBoard); }
+    }, function () { rwBusy = false; });
+  });
   window.MMMWhatsNew = { reload: load, _seen: function () { return seen ? seen.length : null; } };
   load();
 })();
